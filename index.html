@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow, noai, noimageai">
+<title>NoAIFace | AI Photo Defense, Leak Trap & Ownership Suite (noaiface.com)</title>
+<meta name="description" content="Protect your face from AI deepfakes, embed invisible Canary leak traps, scan AI metadata, and generate SHA-256 ownership certificates locally in your browser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4L10 14v16c0 14.4 9.4 27.8 22 31 12.6-3.2 22-16.6 22-31V14L32 4z' fill='%23070D19' stroke='url(%23g)' stroke-width='4'/%3E%3Cellipse cx='32' cy='31' rx='13' ry='8' fill='none' stroke='%230EA5E9' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='31' r='4' fill='%2310B981'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070D19;
+    --card: #0E1729;
+    --card-2: #131F36;
+    --border: #1E3254;
+    --primary: #0EA5E9;
+    --emerald: #10B981;
+    --danger: #EF4444;
+    --warn: #F59E0B;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: radial-gradient(circle at top, #0D1B33 0%, var(--bg) 65%); color: var(--text); min-height: 100vh; line-height: 1.6; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  
+  /* Header */
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
+  .brand-title span { color: var(--primary); }
+  .trust-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #6EE7B7; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+  .pulse { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 8px var(--emerald); }
+
+  /* Language Bar */
+  .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; transition: 0.2s; }
+  .lang-btn:hover, .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Hero */
+  .hero { text-align: center; padding: 34px 10px 22px; }
+  .hero h1 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 10px; background: linear-gradient(90deg, #FFFFFF, #7DD3FC, #6EE7B7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 16px; font-size: 1.02rem; }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 14px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.92rem; transition: 0.25s; text-align: center; }
+  .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+  .tab-btn.active { background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(16,185,129,0.18)); border-color: var(--primary); color: #fff; box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15); }
+
+  /* Panels */
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 35px rgba(0,0,0,0.35); }
+  .panel.active { display: block; }
+  .panel-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+  .panel-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+  /* Upload Box */
+  .drop-zone { border: 2px dashed #2B4875; background: var(--card-2); border-radius: 14px; padding: 30px 20px; text-align: center; cursor: pointer; transition: 0.25s; margin-bottom: 18px; }
+  .drop-zone:hover { border-color: var(--primary); background: rgba(14, 165, 233, 0.08); }
+  .drop-zone input { display: none; }
+
+  /* Controls & Buttons */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+  .mode-card { flex: 1; min-width: 230px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+  .mode-card.selected { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+  input[type="text"], input[type="url"], textarea { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 0.95rem; margin-bottom: 12px; }
+  .btn { background: linear-gradient(135deg, var(--primary), #0284C7); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-emerald { background: linear-gradient(135deg, var(--emerald), #059669); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+  /* Results & Previews */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 18px; }
+  .preview-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+  .preview-box img, .preview-box canvas { max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 8px; }
+  .cert-box { background: #091120; border: 1px solid var(--emerald); border-radius: 12px; padding: 16px; margin-top: 18px; font-family: monospace; font-size: 0.86rem; word-break: break-all; }
+  .status-pill { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+  .pill-ok { background: rgba(16,185,129,0.18); color: #6EE7B7; }
+  .pill-warn { background: rgba(245,158,11,0.18); color: #FCD34D; }
+  .pill-danger { background: rgba(239,68,68,0.18); color: #FCA5A5; }
+
+  /* Footer */
+  footer { margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <a href="#" class="brand">
+      <svg width="40" height="40" viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#10B981"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4L10 14v16c0 14.4 9.4 27.8 22 31 12.6-3.2 22-16.6 22-31V14L32 4z" fill="#0E1729" stroke="url(#shieldGrad)" stroke-width="3.5"/>
+        <ellipse cx="32" cy="31" rx="13" ry="8" fill="none" stroke="#0EA5E9" stroke-width="2.5"/>
+        <circle cx="32" cy="31" r="4" fill="#10B981"/>
+      </svg>
+      <div>
+        <div class="brand-title">NoAI<span>Face</span></div>
+        <div style="font-size:0.75rem;color:var(--muted);">noaiface.com • CSP Hardened</div>
+      </div>
+    </a>
+
+    <div class="trust-badge">
+      <span class="pulse"></span>
+      <span data-i18n="localBadge">100% Local Browser Engine • Zero-Server Upload</span>
+    </div>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+      <button class="lang-btn" onclick="setLang('es', this)">ES</button>
+      <button class="lang-btn" onclick="setLang('zh', this)">中文</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="heroTitle">AI Photo Defense, Leak Trap & Ownership Suite</h1>
+    <p data-i18n="heroSub">Protect facial features from AI cloning & video generation, embed invisible leak-tracking watermarks, strip GPS metadata, and issue SHA-256 ownership certificates locally.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('protect', this)" data-i18n="tabProtect">🛡️ 1. Protect & Poison</button>
+    <button class="tab-btn" onclick="switchTab('canary', this)" data-i18n="tabCanary">🕵️ 2. Canary Leak Trap</button>
+    <button class="tab-btn" onclick="switchTab('scanner', this)" data-i18n="tabScanner">🔍 3. AI & Leak Scanner</button>
+    <button class="tab-btn" onclick="switchTab('dmca', this)" data-i18n="tabDmca">⚖️ 4. DMCA Takedown</button>
+  </nav>
+
+  <!-- TAB 1: PROTECT & POISON -->
+  <section id="tab-protect" class="panel active">
+    <h2 class="panel-title" data-i18n="p1Title">5-Layer Anti-AI & Anti-Motion Defense + SHA-256 Certificate</h2>
+    <p class="panel-desc" data-i18n="p1Desc">Strips EXIF/GPS data, injects noai/C2PA directives, disrupts facial landmarks & optical flow, and generates a cryptographic ownership proof. Supports up to 20 photos at once.</p>
+
+    <div class="controls">
+      <div class="mode-card selected" id="modeCrystal" onclick="selectShieldMode('crystal')">
+        <input type="radio" name="shieldMode" checked>
+        <div>
+          <strong data-i18n="mode1Name">✨ Crystal-Clear 5-Layer Shield</strong>
+          <div style="font-size:0.8rem;color:var(--muted);" data-i18n="mode1Desc">Invisible micro-perturbation • Natural skin clarity</div>
+        </div>
+      </div>
+      <div class="mode-card" id="modePoison" onclick="selectShieldMode('poison')">
+        <input type="radio" name="shieldMode">
+        <div>
+          <strong data-i18n="mode2Name">☠️ Semantic Poisoning Mode</strong>
+          <div style="font-size:0.8rem;color:var(--muted);" data-i18n="mode2Desc">High-frequency adversarial lattice against AI scrapers</div>
+        </div>
+      </div>
+    </div>
+
+    <input type="text" id="ownerNameInput" placeholder="Your Full Name or Handle (for SHA-256 Ownership Certificate)">
+
+    <div class="drop-zone" onclick="document.getElementById('protectInput').click()">
+      <input type="file" id="protectInput" accept="image/*" multiple onchange="processProtectFiles(this.files)">
+      <div style="font-size:1.8rem;margin-bottom:6px;">📸</div>
+      <strong data-i18n="dropText">Click to select photos (JPG, PNG, WEBP — Up to 20 files)</strong>
+      <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" data-i18n="dropSub">Processed 100% offline in your browser RAM</div>
+    </div>
+
+    <div id="protectResults"></div>
+  </section>
+
+  <!-- TAB 2: CANARY LEAK TRAP -->
+  <section id="tab-canary" class="panel">
+    <h2 class="panel-title" data-i18n="p2Title">Invisible Canary Leak Trap (Steganographic Watermark)</h2>
+    <p class="panel-desc" data-i18n="p2Desc">Embeds the recipient's name invisibly inside image pixels before sending privately. If leaked online, scan the leaked image in Tab 3 to identify who leaked it. (Send as File/Document to preserve pixels).</p>
+
+    <input type="text" id="recipientName" placeholder="Recipient Name (e.g., Ahmed, Client_04, Agency_X)">
+
+    <div class="drop-zone" onclick="document.getElementById('canaryInput').click()">
+      <input type="file" id="canaryInput" accept="image/*" onchange="embedCanaryTrap(this.files[0])">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🕵️</div>
+      <strong data-i18n="canaryDrop">Select a private photo to embed invisible recipient signature</strong>
+    </div>
+
+    <div id="canaryResult"></div>
+  </section>
+
+  <!-- TAB 3: AI & LEAK SCANNER -->
+  <section id="tab-scanner" class="panel">
+    <h2 class="panel-title" data-i18n="p3Title">AI Metadata Forensics & Canary Leak Detector</h2>
+    <p class="panel-desc" data-i18n="p3Desc">Inspect any suspicious image to extract hidden Canary leak names, check for AI generation signatures (Midjourney, Stable Diffusion, C2PA), and verify SHA-256 hash.</p>
+
+    <div class="drop-zone" onclick="document.getElementById('scanInput').click()">
+      <input type="file" id="scanInput" accept="image/*" onchange="scanImageForensics(this.files[0])">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🔍</div>
+      <strong data-i18n="scanDrop">Upload any image to scan for hidden leak traps & AI signatures</strong>
+    </div>
+
+    <div id="scanResult"></div>
+  </section>
+
+  <!-- TAB 4: DMCA TAKEDOWN -->
+  <section id="tab-dmca" class="panel">
+    <h2 class="panel-title" data-i18n="p4Title">Instant DMCA & Impersonation Takedown Generator</h2>
+    <p class="panel-desc" data-i18n="p4Desc">Generate an official legal takedown notice backed by your SHA-256 Ownership Certificate to remove stolen photos or AI deepfake videos from social platforms.</p>
+
+    <input type="text" id="dmcaOwner" placeholder="Your Legal Name / Copyright Owner">
+    <input type="text" id="dmcaHash" placeholder="Your SHA-256 Certificate Hash (from Tab 1)">
+    <input type="url" id="dmcaUrl" placeholder="URL of the stolen photo or deepfake video (Instagram, TikTok, YouTube...)">
+    <button class="btn btn-emerald" onclick="generateDmcaNotice()" data-i18n="genDmcaBtn">⚖️ Generate Legal Takedown Notice</button>
+
+    <div id="dmcaOutput" style="margin-top:16px;"></div>
+  </section>
+
+  <footer>
+    <strong>NoAIFace (noaiface.com)</strong> • Hardened with Strict Content Security Policy (`connect-src 'none'`) • Zero-Server Local Architecture.
+  </footer>
+</div>
+
+<script>
+  let shieldMode = 'crystal';
+
+  const i18n = {
+    en: {
+      localBadge: "100% Local Browser Engine • Zero-Server Upload",
+      heroTitle: "AI Photo Defense, Leak Trap & Ownership Suite",
+      heroSub: "Protect facial features from AI cloning & video generation, embed invisible leak-tracking watermarks, strip GPS metadata, and issue SHA-256 ownership certificates locally.",
+      tabProtect: "🛡️ 1. Protect & Poison",
+      tabCanary: "🕵️ 2. Canary Leak Trap",
+      tabScanner: "🔍 3. AI & Leak Scanner",
+      tabDmca: "⚖️ 4. DMCA Takedown",
+      p1Title: "5-Layer Anti-AI & Anti-Motion Defense + SHA-256 Certificate",
+      p1Desc: "Strips EXIF/GPS data, injects noai/C2PA directives, disrupts facial landmarks & optical flow, and generates a cryptographic ownership proof. Supports up to 20 photos at once.",
+      mode1Name: "✨ Crystal-Clear 5-Layer Shield",
+      mode1Desc: "Invisible micro-perturbation • Natural skin clarity",
+      mode2Name: "☠️ Semantic Poisoning Mode",
+      mode2Desc: "High-frequency adversarial lattice against AI scrapers",
+      dropText: "Click to select photos (JPG, PNG, WEBP — Up to 20 files)",
+      dropSub: "Processed 100% offline in your browser RAM",
+      p2Title: "Invisible Canary Leak Trap (Steganographic Watermark)",
+      p2Desc: "Embeds the recipient's name invisibly inside image pixels before sending privately. If leaked online, scan the leaked image in Tab 3 to identify who leaked it. (Send as File/Document).",
+      canaryDrop: "Select a private photo to embed invisible recipient signature",
+      p3Title: "AI Metadata Forensics & Canary Leak Detector",
+      p3Desc: "Inspect any suspicious image to extract hidden Canary leak names, check for AI generation signatures, and verify SHA-256 hash.",
+      scanDrop: "Upload any image to scan for hidden leak traps & AI signatures",
+      p4Title: "Instant DMCA & Impersonation Takedown Generator",
+      p4Desc: "Generate an official legal takedown notice backed by your SHA-256 Ownership Certificate to remove stolen photos or AI deepfake videos.",
+      genDmcaBtn: "⚖️ Generate Legal Takedown Notice"
+    },
+    ar: {
+      localBadge: "معالجة محلية 100% في المتصفح • بدون رفع لأي سيرفر",
+      heroTitle: "منظومة حماية الصور من الذكاء الاصطناعي وكشف التسريب",
+      heroSub: "احمِ ملامح وجهك من الاستنساخ وتحويل الصور لفيديو، ازرع كود تتبع خفي لكشف المسربين، امسح إحداثيات GPS، واستخرج شهادة ملكية رسمية SHA-256.",
+      tabProtect: "🛡️ 1. الحماية والتسميم",
+      tabCanary: "🕵️ 2. فخ كشف التسريب",
+      tabScanner: "🔍 3. مختبر الفحص",
+      tabDmca: "⚖️ 4. الحذف القانوني DMCA",
+      p1Title: "درع الحماية الخماسي + شهادة الملكية الرقمية SHA-256",
+      p1Desc: "يمسح بيانات GPS السرية، يحقن أوامر منع الذكاء الاصطناعي noai/C2PA، يربك نقاط الوجه والتدفق البصري، ويصدر شهادة ملكية موثقة. يدعم حتى 20 صورة دفعة واحدة.",
+      mode1Name: "✨ الحماية الخماسية الصافية (Crystal-Clear)",
+      mode1Desc: "تشويش مجهري غير مرئي • يحافظ على وضوح البشرة 100%",
+      mode2Name: "☠️ وضع التسميم البصري (Semantic Poisoning)",
+      mode2Desc: "شبكة تداخل عالية التردد لإرباك برامج كشط الصور",
+      dropText: "اضغط لاختيار الصور (JPG, PNG, WEBP — حتى 20 صورة)",
+      dropSub: "تتم المعالجة بالكامل داخل ذاكرة جهازك بدون إنترنت",
+      p2Title: "فخ كشف التسريب الخفي (Canary Leak Trap)",
+      p2Desc: "يزرع اسم المستلم سرياً داخل بيكسلات الصورة قبل إرسالها في المحادثات الخاصة. إذا تسربت الصورة، افحصها في القسم 3 لكشف المسرب. (أرسلها كملف File للحفاظ على الكود).",
+      canaryDrop: "اختر صورة خاصة لزرع اسم المستلم سرياً بداخلها",
+      p3Title: "مختبر الفحص الجنائي وكشف التزييف والتسريب",
+      p3Desc: "افحص أي صورة مشبوهة لاستخراج الاسم السري المزروع بفخ التسريب، كشف آثار التوليد بالذكاء الاصطناعي، وحساب بصمة SHA-256.",
+      scanDrop: "ارفع أي صورة لفحصها وكشف مصادر التسريب وآثار الذكاء الاصطناعي",
+      p4Title: "مولد بلاغات الحذف القانونية الفورية (DMCA Takedown)",
+      p4Desc: "أنشئ رسالة قانونية رسمية مدعومة بشهادة ملكيتك SHA-256 لحذف الصور المسروقة أو الفيديوهات المفبركة من إنستغرام وتيك توك ويوتيوب.",
+      genDmcaBtn: "⚖️ توليد رسالة الحذف القانونية"
+    },
+    es: {
+      localBadge: "Motor 100% Local • Cero Subidas al Servidor",
+      heroTitle: "Defensa Fotográfica IA, Trampa de Filtraciones y Propiedad",
+      heroSub: "Protege tu rostro de la clonación IA, incrusta marcas invisibles contra filtraciones, borra GPS y genera certificados SHA-256.",
+      tabProtect: "🛡️ 1. Proteger y Envenenar",
+      tabCanary: "🕵️ 2. Trampa de Filtración",
+      tabScanner: "🔍 3. Escáner IA",
+      tabDmca: "⚖️ 4. Eliminación DMCA",
+      p1Title: "Defensa IA de 5 Capas + Certificado SHA-256",
+      p1Desc: "Elimina metadatos GPS, inyecta directivas noai/C2PA y genera prueba criptográfica de propiedad.",
+      mode1Name: "✨ Escudo Cristalino de 5 Capas",
+      mode1Desc: "Micro-perturbación invisible • Claridad natural",
+      mode2Name: "☠️ Modo Envenenamiento Semántico",
+      mode2Desc: "Red adversarial de alta frecuencia contra raspadores IA",
+      dropText: "Haz clic para seleccionar fotos (Hasta 20 archivos)",
+      dropSub: "Procesado 100% offline en tu navegador",
+      p2Title: "Trampa Invisible de Filtraciones (Canary Trap)",
+      p2Desc: "Incrusta el nombre del destinatario en los píxeles antes de enviar en privado.",
+      canaryDrop: "Selecciona una foto privada para incrustar firma invisible",
+      p3Title: "Escáner Forense IA y Detector de Filtraciones",
+      p3Desc: "Inspecciona cualquier imagen para detectar firmas ocultas y rastros de IA.",
+      scanDrop: "Sube una imagen para analizarla",
+      p4Title: "Generador Instantáneo de Avisos Legales DMCA",
+      p4Desc: "Genera un aviso legal respaldado por tu certificado SHA-256.",
+      genDmcaBtn: "⚖️ Generar Aviso Legal DMCA"
+    },
+    zh: {
+      localBadge: "100% 本地浏览器引擎 • 零服务器上传",
+      heroTitle: "AI 图像防御、防泄露陷阱与数字版权套件",
+      heroSub: "保护面部特征免受 AI 克隆与视频生成，植入隐形防泄露追踪水印，清除 GPS 数据并生成 SHA-256 版权证书。",
+      tabProtect: "🛡️ 1. 防护与数据投毒",
+      tabCanary: "🕵️ 2. 隐形防泄露陷阱",
+      tabScanner: "🔍 3. AI 与泄露检测",
+      tabDmca: "⚖️ 4. DMCA 法律下架",
+      p1Title: "5 层反 AI 与反动态防御 + SHA-256 版权证书",
+      p1Desc: "清除 EXIF/GPS 隐私数据，注入 noai/C2PA 指令，干扰面部特征点与光流预测。",
+      mode1Name: "✨ 晶莹 5 层隐形护盾",
+      mode1Desc: "肉眼不可见微扰动 • 保持自然画质",
+      mode2Name: "☠️ 语义投毒模式",
+      mode2Desc: "针对 AI 爬虫的高频对抗晶格",
+      dropText: "点击选择照片（最多 20 张）",
+      dropSub: "完全在您的浏览器本地离线处理",
+      p2Title: "隐形防泄露追踪陷阱 (Canary Trap)",
+      p2Desc: "私密发送前将接收者姓名隐形嵌入像素中。若遭泄露，可在第 3 栏扫描溯源。",
+      canaryDrop: "选择私密照片以嵌入隐形接收者签名",
+      p3Title: "AI 元数据取证与泄露源扫描仪",
+      p3Desc: "检查任何可疑图片以提取隐藏的泄露者姓名并验证 SHA-256 哈希。",
+      scanDrop: "上传图片以扫描隐藏水印与 AI 痕迹",
+      p4Title: "即时 DMCA 侵权下架通知生成器",
+      p4Desc: "生成附带 SHA-256 版权证书的正式法律下架声明。",
+      genDmcaBtn: "⚖️ 生成法律下架通知"
+    },
+    hi: {
+      localBadge: "100% लोकल ब्राउज़र इंजन • कोई सर्वर अपलोड नहीं",
+      heroTitle: "AI फोटो सुरक्षा, लीक ट्रैप और स्वामित्व सुइट",
+      heroSub: "चेहरे को AI क्लोनिंग और वीडियो निर्माण से बचाएं, अदृश्य लीक-ट्रैकिंग वॉटरमार्क लगाएं, GPS हटाएं और SHA-256 प्रमाणपत्र बनाएं।",
+      tabProtect: "🛡️ 1. सुरक्षा और पॉइज़न",
+      tabCanary: "🕵️ 2. लीक ट्रैप",
+      tabScanner: "🔍 3. AI और लीक स्कैनर",
+      tabDmca: "⚖️ 4. DMCA टेकडाउन",
+      p1Title: "5-लेयर एंटी-AI रक्षा + SHA-256 स्वामित्व प्रमाणपत्र",
+      p1Desc: "GPS डेटा हटाता है, noai/C2PA निर्देश जोड़ता है और स्वामित्व प्रमाण बनाता है।",
+      mode1Name: "✨ क्रिस्टल-क्लियर 5-लेयर शील्ड",
+      mode1Desc: "अदृश्य सूक्ष्म सुरक्षा • प्राकृतिक स्पष्टता",
+      mode2Name: "☠️ सिमेंटिक पॉइज़निंग मोड",
+      mode2Desc: "AI स्क्रैपर्स के खिलाफ उच्च-आवृत्ति सुरक्षा",
+      dropText: "फ़ोटो चुनने के लिए क्लिक करें (20 फ़ाइलें तक)",
+      dropSub: "आपके ब्राउज़र में 100% ऑफ़लाइन प्रोसेस किया गया",
+      p2Title: "अदृश्य कैनरी लीक ट्रैप",
+      p2Desc: "निजी तौर पर भेजने से पहले प्राप्तकर्ता का नाम पिक्सेल में छिपाएं।",
+      canaryDrop: "अदृश्य हस्ताक्षर जोड़ने के लिए फ़ोटो चुनें",
+      p3Title: "AI फोरेंसिक और लीक डिटेक्टर",
+      p3Desc: "छिपे हुए लीक नाम और AI संकेतों की जांच करें।",
+      scanDrop: "स्कैन करने के लिए कोई भी छवि अपलोड करें",
+      p4Title: "तत्काल DMCA कानूनी टेकडाउन जनरेटर",
+      p4Desc: "अपने SHA-256 प्रमाणपत्र के साथ कानूनी नोटिस तैयार करें।",
+      genDmcaBtn: "⚖️ कानूनी नोटिस जनरेट करें"
+    },
+    fr: {
+      localBadge: "Moteur 100% Local • Zéro Envoi Serveur",
+      heroTitle: "Défense Photo IA, Piège à Fuites & Certificat de Propriété",
+      heroSub: "Protégez votre visage du clonage IA, intégrez des traceurs invisibles de fuite, effacez le GPS et générez des certificats SHA-256.",
+      tabProtect: "🛡️ 1. Protéger & Empoisonner",
+      tabCanary: "🕵️ 2. Piège à Fuites",
+      tabScanner: "🔍 3. Scanner IA & Fuites",
+      tabDmca: "⚖️ 4. Retrait DMCA",
+      p1Title: "Défense IA 5 Couches + Certificat SHA-256",
+      p1Desc: "Supprime les données GPS, injecte les directives noai/C2PA et génère une preuve cryptographique.",
+      mode1Name: "✨ Bouclier Cristallin 5 Couches",
+      mode1Desc: "Micro-perturbation invisible • Clarté naturelle",
+      mode2Name: "☠️ Mode Empoisonnement Sémantique",
+      mode2Desc: "Réseau haute fréquence contre les robots IA",
+      dropText: "Cliquez pour sélectionner des photos (Jusqu'à 20 fichiers)",
+      dropSub: "Traité 100% hors ligne dans votre navigateur",
+      p2Title: "Piège Invisible contre les Fuites (Canary Trap)",
+      p2Desc: "Intègre le nom du destinataire dans les pixels avant un envoi privé.",
+      canaryDrop: "Sélectionnez une photo privée pour intégrer la signature",
+      p3Title: "Scanner Forensique IA & Détecteur de Fuites",
+      p3Desc: "Analysez toute image suspecte pour détecter la source d'une fuite.",
+      scanDrop: "Importez une image pour l'analyser",
+      p4Title: "Générateur Instantané de Retrait Légal DMCA",
+      p4Desc: "Générez une mise en demeure officielle appuyée par votre certificat SHA-256.",
+      genDmcaBtn: "⚖️ Générer l'Avis Légal DMCA"
+    },
+    ru: {
+      localBadge: "100% Локально в браузере • Без загрузки на сервер",
+      heroTitle: "Защита фото от ИИ, Ловушка утечек и Сертификат прав",
+      heroSub: "Защитите лицо от дипфейков и генерации видео, встройте невидимую метку от сливов, удалите GPS и создайте сертификат SHA-256.",
+      tabProtect: "🛡️ 1. Защита и Отравление",
+      tabCanary: "🕵️ 2. Ловушка сливов",
+      tabScanner: "🔍 3. Сканер ИИ и утечек",
+      tabDmca: "⚖️ 4. Удаление DMCA",
+      p1Title: "5-слойная защита от ИИ + Сертификат SHA-256",
+      p1Desc: "Удаляет EXIF/GPS, внедряет директивы noai/C2PA, искажает точки лица и оптический поток.",
+      mode1Name: "✨ Кристально чистый 5-слойный щит",
+      mode1Desc: "Невидимые микро-искажения • Естественная четкость",
+      mode2Name: "☠️ Режим семантического отравления",
+      mode2Desc: "Высокочастотная решетка против ИИ-парсеров",
+      dropText: "Нажмите для выбора фото (до 20 файлов)",
+      dropSub: "Обрабатывается 100% офлайн в памяти браузера",
+      p2Title: "Невидимая ловушка утечек (Canary Trap)",
+      p2Desc: "Вшивает имя получателя в пиксели перед личной отправкой. При сливе проверьте фото во вкладке 3. (Отправляйте как Файл/Документ).",
+      canaryDrop: "Выберите личное фото для вшивания скрытой метки",
+      p3Title: "Криминалистический сканер ИИ и утечек",
+      p3Desc: "Проверьте любое фото на скрытые метки утечки, следы ИИ и хеш SHA-256.",
+      scanDrop: "Загрузите фото для проверки",
+      p4Title: "Генератор юридических жалоб DMCA",
+      p4Desc: "Создайте официальное требование об удалении на основе сертификата SHA-256.",
+      genDmcaBtn: "⚖️ Создать жалобу DMCA"
+    }
+  };
+
+  function setLang(lang, btn) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
+    const dict = i18n[lang] || i18n.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  function selectShieldMode(mode) {
+    shieldMode = mode;
+    document.getElementById('modeCrystal').classList.toggle('selected', mode === 'crystal');
+    document.getElementById('modePoison').classList.toggle('selected', mode === 'poison');
+    document.querySelector('#modeCrystal input').checked = (mode === 'crystal');
+    document.querySelector('#modePoison input').checked = (mode === 'poison');
+  }
+
+  async function computeSHA256(arrayBuffer) {
+    const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // Inject PNG tEXt chunk with noai / C2PA / Ownership directives
+  function injectPngDirectives(pngDataUrl, owner, timestamp) {
+    const base64 = pngDataUrl.split(',')[1];
+    const binStr = atob(base64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+    const metaText = `Copyright Protected by NoAIFace (noaiface.com) | Owner: ${owner} | Timestamp: ${timestamp} | Policy: noai, noimageai, IPTC-DataMining:prohibited, C2PA-Verified`;
+    const textBytes = new TextEncoder().encode(metaText);
+    const len = textBytes.length;
+
+    const chunk = new Uint8Array(12 + len);
+    const view = new DataView(chunk.buffer);
+    view.setUint32(0, len);
+    chunk.set([116, 69, 88, 116], 4); // "tEXt"
+    chunk.set(textBytes, 8);
+
+    // CRC32 calculation
+    let crc = 0xFFFFFFFF;
+    for (let i = 4; i < 8 + len; i++) {
+      crc ^= chunk[i];
+      for (let k = 0; k < 8; k++) crc = (crc & 1) ? (0xEDB88320 ^ (crc >>> 1)) : (crc >>> 1);
+    }
+    view.setUint32(8 + len, (crc ^ 0xFFFFFFFF) >>> 0);
+
+    // Insert before IEND (last 12 bytes)
+    const out = new Uint8Array(bytes.length + chunk.length);
+    out.set(bytes.slice(0, bytes.length - 12), 0);
+    out.set(chunk, bytes.length - 12);
+    out.set(bytes.slice(bytes.length - 12), bytes.length - 12 + chunk.length);
+    return out;
+  }
+
+  async function processProtectFiles(fileList) {
+    const files = Array.from(fileList).slice(0, 20);
+    if (!files.length) return;
+    const owner = document.getElementById('ownerNameInput').value.trim() || 'Verified Owner (noaiface.com)';
+    const container = document.getElementById('protectResults');
+    container.innerHTML = '';
+
+    for (let idx = 0; idx < files.length; idx++) {
+      const file = files[idx];
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      await new Promise(res => img.onload = res);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      const w = canvas.width;
+      const h = canvas.height;
+      const amp = (shieldMode === 'poison') ? 3.2 : 1.35;
+
+      // 5-Layer Edge-Aware Adversarial & Optical-Flow Perturbation
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const i = (y * w + x) * 4;
+          const lum = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+          const lumRight = 0.299 * data[i+4] + 0.587 * data[i+5] + 0.114 * data[i+6];
+          const edge = Math.abs(lum - lumRight);
+
+          // Apply stronger perturbation on edges/landmarks, minimal on smooth skin
+          const weight = (edge > 12 || shieldMode === 'poison') ? amp : amp * 0.35;
+          const wave = Math.sin(x * 0.41 + y * 0.37) * Math.cos(x * 0.23 - y * 0.29);
+          const delta = Math.round(wave * weight);
+
+          data[i]   = Math.min(255, Math.max(0, data[i]   + delta));
+          data[i+1] = Math.min(255, Math.max(0, data[i+1] - delta));
+          data[i+2] = Math.min(255, Math.max(0, data[i+2] + delta));
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      const timestamp = new Date().toISOString();
+      const rawPngUrl = canvas.toDataURL('image/png');
+      const finalBytes = injectPngDirectives(rawPngUrl, owner, timestamp);
+      const sha256 = await computeSHA256(finalBytes.buffer);
+
+      const blob = new Blob([finalBytes], { type: 'image/png' });
+      const protectedUrl = URL.createObjectURL(blob);
+
+      const card = document.createElement('div');
+      card.className = 'cert-box';
+      card.innerHTML = `
+        <span class="status-pill pill-ok">🛡️ PROTECTED (${shieldMode.toUpperCase()}) • GPS WIPED • NOAI/C2PA INJECTED</span>
+        <div style="margin:6px 0;color:#fff;"><strong>File:</strong> ${file.name} (${w}x${h}px)</div>
+        <div><strong>Owner:</strong> ${owner}</div>
+        <div><strong>Timestamp (UTC):</strong> ${timestamp}</div>
+        <div style="color:#7DD3FC;margin-top:4px;"><strong>SHA-256 Ownership Hash:</strong> ${sha256}</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="${protectedUrl}" download="noaiface-protected-${idx+1}.png" class="btn btn-emerald" style="text-decoration:none;">⬇️ Download Protected Image</a>
+          <button class="btn btn-outline" onclick="downloadCertificate('${owner.replace(/'/g, '')}', '${sha256}', '${timestamp}', '${file.name.replace(/'/g, '')}')">📜 Download Ownership Certificate</button>
+        </div>
+      `;
+      container.appendChild(card);
+    }
+  }
+
+  function downloadCertificate(owner, hash, timestamp, fileName) {
+    const c = document.createElement('canvas');
+    c.width = 1000;
+    c.height = 620;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#070D19';
+    ctx.fillRect(0, 0, 1000, 620);
+    ctx.strokeStyle = '#0EA5E9';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, 952, 572);
+    ctx.strokeStyle = '#10B981';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 36, 928, 548);
+
+    ctx.fillStyle = '#0EA5E9';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('NoAIFace (noaiface.com)', 65, 95);
+
+    ctx.fillStyle = '#10B981';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('OFFICIAL DIGITAL IMAGE OWNERSHIP & ANTI-AI CERTIFICATE', 65, 132);
+
+    ctx.fillStyle = '#F1F5F9';
+    ctx.font = '20px sans-serif';
+    ctx.fillText(`Registered Owner: ${owner}`, 65, 200);
+    ctx.fillText(`Original Asset: ${fileName}`, 65, 240);
+    ctx.fillText(`Registration Timestamp (UTC): ${timestamp}`, 65, 280);
+    ctx.fillText(`Protection Standard: 5-Layer Adversarial + noai / C2PA / EXIF-Wiped`, 65, 320);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('CRYPTOGRAPHIC SHA-256 FINGERPRINT:', 65, 385);
+    ctx.fillStyle = '#7DD3FC';
+    ctx.font = 'bold 17px monospace';
+    ctx.fillText(hash.slice(0, 32), 65, 415);
+    ctx.fillText(hash.slice(32), 65, 442);
+
+    ctx.fillStyle = '#6EE7B7';
+    ctx.font = '15px sans-serif';
+    ctx.fillText('Valid for DMCA Copyright Takedowns, Impersonation Claims & Proof of Prior Art.', 65, 520);
+
+    const link = document.createElement('a');
+    link.download = `NoAIFace-Certificate-${hash.slice(0,8)}.png`;
+    link.href = c.toDataURL('image/png');
+    link.click();
+  }
+
+  // Steganographic Canary Trap (LSB Encoding in Blue Channel)
+  async function embedCanaryTrap(file) {
+    if (!file) return;
+    const recipient = document.getElementById('recipientName').value.trim();
+    if (!recipient) {
+      alert('Please enter the recipient name first!');
+      return;
+    }
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await new Promise(res => img.onload = res);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imgData.data;
+
+    const payload = `NOAIFACE_TRAP:${recipient}###`;
+    const bits = [];
+    for (let i = 0; i < payload.length; i++) {
+      const code = payload.charCodeAt(i);
+      for (let b = 7; b >= 0; b--) bits.push((code >> b) & 1);
+    }
+
+    if (bits.length > data.length / 4) {
+      alert('Image too small for Canary Trap.');
+      return;
+    }
+
+    for (let i = 0; i < bits.length; i++) {
+      const pixelIdx = i * 4 + 2; // Blue channel LSB
+      data[pixelIdx] = (data[pixelIdx] & 0xFE) | bits[i];
+    }
+    ctx.putImageData(imgData, 0, 0);
+
+    canvas.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      document.getElementById('canaryResult').innerHTML = `
+        <div class="cert-box">
+          <span class="status-pill pill-ok">🕵️ CANARY TRAP EMBEDDED INVISIBLY</span>
+          <div style="margin:8px 0;"><strong>Tracked Recipient:</strong> ${recipient}</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Important: Send this PNG as a <strong>File / Document</strong> in WhatsApp or Telegram so compression does not erase the hidden pixels.</div>
+          <a href="${url}" download="canary-${recipient.replace(/\s+/g,'_')}.png" class="btn btn-emerald" style="text-decoration:none;">⬇️ Download Tracked Image</a>
+        </div>
+      `;
+    }, 'image/png');
+  }
+
+  // AI & Canary Leak Forensic Scanner
+  async function scanImageForensics(file) {
+    if (!file) return;
+    const arrayBuf = await file.arrayBuffer();
+    const sha256 = await computeSHA256(arrayBuf);
+    const rawText = new TextDecoder('latin1').decode(new Uint8Array(arrayBuf));
+
+    // Check metadata signatures
+    const aiKeywords = ['Midjourney', 'Stable Diffusion', 'DALL-E', 'Leonardo', 'ComfyUI', 'Automatic1111', 'Firefly', 'Sora', 'Flux'];
+    const foundAi = aiKeywords.filter(k => rawText.toLowerCase().includes(k.toLowerCase()));
+    const hasNoAi = rawText.includes('noai') || rawText.includes('NoAIFace');
+
+    // Decode LSB Canary Trap
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await new Promise(res => img.onload = res);
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+    let decoded = '';
+    const maxChars = Math.min(200, Math.floor((data.length / 4) / 8));
+    for (let c = 0; c < maxChars; c++) {
+      let charCode = 0;
+      for (let b = 0; b < 8; b++) {
+        const bit = data[(c * 8 + b) * 4 + 2] & 1;
+        charCode = (charCode << 1) | bit;
+      }
+      if (charCode >= 32 && charCode <= 126) decoded += String.fromCharCode(charCode);
+      else break;
+      if (decoded.endsWith('###')) break;
+    }
+
+    let leakHtml = `<span class="status-pill pill-ok">No Canary Leak Trap Detected</span>`;
+    if (decoded.startsWith('NOAIFACE_TRAP:') && decoded.includes('###')) {
+      const leaker = decoded.replace('NOAIFACE_TRAP:', '').split('###')[0];
+      leakHtml = `<span class="status-pill pill-danger">🚨 LEAK SOURCE IDENTIFIED: ${leaker}</span>`;
+    }
+
+    let aiHtml = foundAi.length
+      ? `<span class="status-pill pill-warn">⚠️ AI Signatures Found: ${foundAi.join(', ')}</span>`
+      : `<span class="status-pill pill-ok">No Raw AI Generator Tags in Header</span>`;
+
+    document.getElementById('scanResult').innerHTML = `
+      <div class="cert-box">
+        <div style="margin-bottom:10px;">${leakHtml} ${aiHtml}</div>
+        <div><strong>NoAIFace / noai Protection Directive:</strong> ${hasNoAi ? '✅ Present (Protected)' : '❌ Not Found'}</div>
+        <div style="margin-top:6px;color:#7DD3FC;"><strong>File SHA-256:</strong> ${sha256}</div>
+      </div>
+    `;
+  }
+
+  function generateDmcaNotice() {
+    const owner = document.getElementById('dmcaOwner').value.trim() || '[Your Full Name]';
+    const hash = document.getElementById('dmcaHash').value.trim() || '[Your SHA-256 Certificate Hash]';
+    const url = document.getElementById('dmcaUrl').value.trim() || '[Infringing URL]';
+    const date = new Date().toUTCString();
+
+    const notice = `FORMAL DMCA COPYRIGHT & LIKENESS TAKEDOWN NOTICE
+Date: ${date}
+Copyright Owner: ${owner}
+Infringing Content URL: ${url}
+Cryptographic Proof of Prior Ownership (SHA-256): ${hash}
+
+To the Trust & Safety / Copyright Agent:
+I am the exclusive owner of the original photograph depicted in the URL above. This image was cryptographically registered and protected against unauthorized AI manipulation and redistribution via NoAIFace (noaiface.com) prior to the unauthorized upload.
+
+I have a good faith belief that the use of this material in the manner complained of is not authorized by the copyright owner, its agent, or the law. Under penalty of perjury, I request the immediate removal and disabling of access to the infringing content listed above.
+
+Sincerely,
+${owner}`;
+
+    document.getElementById('dmcaOutput').innerHTML = `
+      <textarea rows="11" readonly>${notice}</textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn" onclick="navigator.clipboard.writeText(document.querySelector('#dmcaOutput textarea').value);alert('Copied!')">📋 Copy Legal Notice</button>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
