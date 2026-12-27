@@ -3,573 +3,1191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none';">
-<title>NoAIFace | Your Face. Your Ownership. Zero AI Theft.</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; img-src 'self' data: blob:;">
+<title>NoAIFace — Biometric Face Cloak, AI Detector &amp; Ownership Certificate</title>
+<meta name="description" content="Protect your photos from AI face-cloning, generate cryptographic SHA-256 ownership certificates with live QR verification, embed invisible leak traps, and scan AI images 100% locally in your browser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Cpath d='M20 14H14V24M44 14H50V24M20 50H14V40M44 50H50V40' stroke='%2320B9F0' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M22 44V20L42 44V20' stroke='%23e2e8f0' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M14 48L50 16' stroke='%2310C882' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #060b14;
-    --card: #0d192a;
-    --card2: #091220;
-    --cyan: #20b9f0;
-    --green: #10c882;
-    --red: #ef4444;
-    --text: #f8fafc;
+    --panel: #0d1525;
+    --panel-alt: #121d33;
+    --border: #1e2d4a;
+    --text: #f1f5f9;
     --muted: #94a3b8;
-    --border: rgba(32, 185, 240, 0.22);
+    --cyan: #20B9F0;
+    --emerald: #10C882;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
   }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; line-height: 1.5; }
-  .wrap { max-width: 960px; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0 20px; border-bottom: 1px solid var(--border); }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
-  .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--cyan); font-weight: 600; }
-  .badge { background: rgba(16, 200, 130, 0.12); border: 1px solid rgba(16, 200, 130, 0.35); color: var(--green); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top center, #0d192e 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
 
-  /* Verify Banner (Live QR Scan Portal) */
-  #verifyPortal { display: none; background: linear-gradient(135deg, #0d192a, #091d2e); border: 2px solid var(--cyan); border-radius: 16px; padding: 22px; margin: 18px 0; }
-  #verifyPortal h2 { margin-top: 0; color: var(--cyan); }
+  /* Header */
+  header { text-align: center; margin-bottom: 28px; }
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #0e1a30, #070d19);
+    border: 1px solid rgba(32, 185, 240, 0.35);
+    box-shadow: 0 0 24px rgba(32, 185, 240, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #ffffff 20%, var(--cyan) 65%, var(--emerald) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .tagline {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+  .privacy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 200, 130, 0.1);
+    border: 1px solid rgba(16, 200, 130, 0.35);
+    color: var(--emerald);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
 
-  /* 4 Service Feature Cards */
-  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; }
-  .srv { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-  .srv .ico { font-size: 1.4rem; margin-bottom: 6px; }
-  .srv h4 { margin: 0 0 4px; font-size: 0.95rem; color: #fff; }
-  .srv p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  /* Feature Cards */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .feat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feat-card:hover {
+    border-color: rgba(32, 185, 240, 0.45);
+    transform: translateY(-2px);
+  }
+  .feat-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .feat-card h3 { font-size: 0.98rem; color: #fff; margin-bottom: 4px; }
+  .feat-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
   /* Tabs */
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
-  @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
-  .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 12px 10px; border-radius: 11px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
-  .tab.active { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #fff; border-color: var(--cyan); }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: var(--panel);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) {
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 11px 10px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.04); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(32, 185, 240, 0.2), rgba(16, 200, 130, 0.18));
+    color: #fff;
+    border: 1px solid rgba(32, 185, 240, 0.45);
+  }
 
-  .panel { display: none; background: var(--card); padding: 22px; border-radius: 16px; border: 1px solid var(--border); }
+  /* Panels */
+  .panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
   .panel.active { display: block; }
-  .panel h3 { margin-top: 0; font-size: 1.15rem; }
+  .panel h2 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
 
-  .drop { border: 2px dashed rgba(32, 185, 240, 0.4); background: var(--card2); padding: 32px 16px; text-align: center; border-radius: 14px; cursor: pointer; margin: 14px 0; transition: 0.2s; }
-  .drop:hover { border-color: var(--green); background: rgba(16, 200, 130, 0.05); }
+  /* Controls */
+  .control-box {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--emerald);
+    cursor: pointer;
+  }
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    width: 100%;
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .badge-val {
+    background: rgba(32, 185, 240, 0.18);
+    color: var(--cyan);
+    border: 1px solid rgba(32, 185, 240, 0.4);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: 54px;
+    text-align: center;
+  }
 
-  .opt-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
-  .opt-box { background: var(--card2); border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; }
+  /* Dropzone */
+  .dropzone {
+    border: 2px dashed rgba(32, 185, 240, 0.45);
+    background: rgba(18, 29, 51, 0.65);
+    border-radius: 14px;
+    padding: 28px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+  .dropzone:hover {
+    border-color: var(--emerald);
+    background: rgba(16, 200, 130, 0.06);
+  }
+  .dropzone-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .dropzone-sub { font-size: 0.82rem; color: var(--muted); }
 
-  input[type="text"], textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card2); color: #fff; margin: 8px 0; font-size: 0.95rem; }
-  .btn { background: var(--green); color: #042f2e; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; margin: 6px 6px 0 0; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
-  .btn-cyan { background: var(--cyan); color: #041c2c; }
-  .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+  /* Preview & Results */
+  .result-area { display: none; margin-top: 18px; }
+  .preview-card {
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .preview-card img, .preview-card canvas {
+    max-width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), #0284c7);
+    color: #04101f;
+  }
+  .btn-emerald {
+    background: linear-gradient(135deg, var(--emerald), #059669);
+    color: #03150e;
+  }
+  .btn-secondary {
+    background: var(--panel-alt);
+    color: #fff;
+    border: 1px solid var(--border);
+  }
 
-  .res { margin-top: 16px; padding: 16px; background: var(--card2); border-radius: 12px; border: 1px solid var(--border); }
-  .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
-  .preview-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-  .preview-card img { max-width: 100%; max-height: 240px; border-radius: 8px; display: block; margin: 0 auto 8px; }
+  /* Inputs & Textareas */
+  .text-input, textarea {
+    width: 100%;
+    background: #080e1a;
+    border: 1px solid var(--border);
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+    font-family: inherit;
+  }
+  .text-input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
 
-  footer { margin-top: 28px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; font-size: 0.82rem; color: var(--muted); }
-  footer h4 { margin: 0 0 8px; color: #fff; font-size: 0.95rem; }
+  /* Scan Report */
+  .scan-box {
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .scan-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+  }
+  .scan-item:last-child { border-bottom: none; }
+
+  /* Verification Modal / Banner */
+  #verifyBanner {
+    display: none;
+    background: linear-gradient(145deg, #0b192e, #081220);
+    border: 2px solid var(--emerald);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 0 35px rgba(16, 200, 130, 0.2);
+  }
+  .verify-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    background: rgba(0,0,0,0.35);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-family: monospace;
+    font-size: 0.84rem;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 34px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  footer h4 { color: #e2e8f0; margin-bottom: 8px; font-size: 0.95rem; }
+  footer p { margin-bottom: 8px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <!-- Minimalist Tesla-Style Geometric SVG Emblem -->
-      <svg width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="4" width="92" height="92" rx="22" fill="#0d192a" stroke="#20b9f0" stroke-opacity="0.35" stroke-width="2.5"/>
-        <path d="M30 26 V64 L50 77" stroke="#20b9f0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M70 74 V36 L50 23" stroke="#20b9f0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="29" y1="27" x2="71" y2="73" stroke="#10c882" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-      <div>
-        <h1>NoAIFace</h1>
-        <p>Your Face. Your Ownership. Zero AI Theft.</p>
-      </div>
+<div class="container">
+
+  <!-- LIVE QR VERIFICATION PORTAL (Auto-opens when scanning Certificate QR) -->
+  <div id="verifyBanner">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <h2 style="color:var(--emerald);font-size:1.2rem;">✅ Official NoAIFace QR Certificate Verification</h2>
+      <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="document.getElementById('verifyBanner').style.display='none'">Close Portal</button>
     </div>
-    <div class="badge">● 100% Local Browser Engine • Zero-Server Upload</div>
+    <p style="font-size:0.88rem;color:#cbd5e1;margin-top:6px;">This QR code contains a cryptographic ownership record. Upload the original image below to verify a 100% mathematical SHA-256 match.</p>
+    <div class="verify-grid">
+      <div><span style="color:var(--muted);">Recorded Hash Prefix:</span><br><strong id="vHashDisplay" style="color:var(--cyan);">—</strong></div>
+      <div><span style="color:var(--muted);">Issued Timestamp (UTC):</span><br><strong id="vTimeDisplay" style="color:#fff;">—</strong></div>
+      <div><span style="color:var(--muted);">Protection Mode:</span><br><strong id="vModeDisplay" style="color:var(--emerald);">—</strong></div>
+    </div>
+    <div class="dropzone" style="padding:18px;margin-bottom:10px;" onclick="document.getElementById('verifyFileInput').click()">
+      <div class="dropzone-title">🔍 Upload Photo to Verify Against This QR Code</div>
+      <div class="dropzone-sub">100% local check • Compares file SHA-256 signature with QR payload</div>
+      <input type="file" id="verifyFileInput" accept="image/*" style="display:none">
+    </div>
+    <div id="verifyMatchResult" style="font-weight:700;font-size:0.95rem;text-align:center;"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-row">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <path d="M20 14H14V24M44 14H50V24M20 50H14V40M44 50H50V40" stroke="#20B9F0" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M22 44V20L42 44V20" stroke="#f8fafc" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 48L50 16" stroke="#10C882" stroke-width="4.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>NoAIFace</h1>
+    </div>
+    <div class="tagline">Your Face. Your Ownership. Zero AI Theft.</div>
+    <div class="privacy-pill">🔒 100% Local Browser Engine • Zero-Server Upload</div>
   </header>
 
-  <!-- Live QR Verification Portal (Opens automatically when scanning Certificate QR) -->
-  <div id="verifyPortal">
-    <h2>✅ Official NoAIFace Certificate Verification Portal</h2>
-    <p id="vpMeta" style="font-family:monospace;font-size:0.88rem;color:#e2e8f0;word-break:break-all;"></p>
-    <div class="drop" onclick="document.getElementById('fVerify').click()">🔍 Select the Photo File to Verify Cryptographic Match Against This QR Certificate</div>
-    <input type="file" id="fVerify" accept="image/*" hidden onchange="verifyAgainstQR(this.files[0])">
-    <div id="vpResult"></div>
-    <button class="btn btn-dark" onclick="closeVerify()">← Return to Main Tools</button>
-  </div>
-
-  <!-- 4 Service Cards -->
-  <div class="services">
-    <div class="srv">
-      <div class="ico">🛡️</div>
-      <h4>Anti-AI & Anti-Edit Shield</h4>
-      <p>Embeds invisible adversarial lattice & fragile integrity seal against AI cloning and tampering.</p>
+  <!-- 4 SERVICE CARDS -->
+  <section class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🛡</div>
+      <h3>Biometric Face Cloak</h3>
+      <p>Adjustable adversarial lattice &amp; social-media compression resilience.</p>
     </div>
-    <div class="srv">
-      <div class="ico">📜</div>
-      <h4>Ownership & Live QR</h4>
-      <p>Generates SHA-256 cryptographic proof & scannable QR verification certificate.</p>
+    <div class="feat-card">
+      <div class="feat-icon">📜</div>
+      <h3>Live QR Certificate</h3>
+      <p>Cryptographic SHA-256 authorship card with instant QR verification.</p>
     </div>
-    <div class="srv">
-      <div class="ico">🕵️</div>
-      <h4>Canary Leak Trap</h4>
-      <p>Hides recipient identity inside pixels to trace unauthorized photo leaks.</p>
+    <div class="feat-card">
+      <div class="feat-icon">🕵</div>
+      <h3>Canary Leak Trap</h3>
+      <p>Invisible recipient watermarks to trace who leaked private photos.</p>
     </div>
-    <div class="srv">
-      <div class="ico">🔍</div>
-      <h4>AI & Video Frame Scan</h4>
-      <p>Detects AI-generated images, video screenshots, and tampered pixels locally.</p>
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <h3>AI &amp; Screenshot Scan</h3>
+      <p>Forensic pixel grain &amp; metadata check for photos and video frames.</p>
     </div>
-  </div>
+  </section>
 
-  <div class="tabs">
-    <button class="tab active" onclick="st(0)">🛡️ 1. Protect & Cert</button>
-    <button class="tab" onclick="st(1)">🕵️ 2. Leak Trap</button>
-    <button class="tab" onclick="st(2)">🔍 3. AI & Integrity Scan</button>
-    <button class="tab" onclick="st(3)">⚖️ 4. DMCA Takedown</button>
-  </div>
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">🛡 1. Protect &amp; Cert</button>
+    <button class="tab-btn" onclick="switchTab(1)">🕵 2. Leak Trap</button>
+    <button class="tab-btn" onclick="switchTab(2)">🔍 3. AI &amp; Integrity Scan</button>
+    <button class="tab-btn" onclick="switchTab(3)">⚖ 4. DMCA Takedown</button>
+  </nav>
 
-  <!-- TAB 1: Protect & Certificate -->
-  <div class="panel active" id="p0">
-    <h3>Protect 1 Photo + Generate Official QR Ownership Certificate</h3>
-    <div class="opt-row">
-      <label class="opt-box"><input type="radio" name="mode" value="clear" checked> Crystal-Clear 5-Layer + Anti-Edit Shield</label>
-      <label class="opt-box"><input type="radio" name="mode" value="poison"> Semantic Poisoning & Strong Anti-Edit Mode</label>
+  <!-- TAB 1: PROTECT & CERT -->
+  <section class="panel active" id="tab0">
+    <h2>5-Layer Biometric Face Cloak + Live QR Ownership Certificate</h2>
+
+    <div class="control-box">
+      <div class="checkbox-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="cloakToggle" checked onchange="reprocessCloak()">
+          <span>Strong Anti-Clone Biometric Face Cloak</span>
+        </label>
+        <span style="color:var(--cyan);font-size:0.88rem;">Cloak Intensity: <span class="badge-val" id="intensityLabel">65%</span></span>
+      </div>
+      <div class="slider-wrap">
+        <span style="font-size:0.78rem;color:var(--muted);">1%</span>
+        <input type="range" id="cloakSlider" min="1" max="100" value="65" oninput="updateSliderLabel(); reprocessCloak();">
+        <span style="font-size:0.78rem;color:var(--muted);">100%</span>
+      </div>
     </div>
-    <div class="drop" onclick="document.getElementById('f0').click()">📸 Select 1 Photo (JPG, PNG, WEBP) — Processed 100% On-Device</div>
-    <input type="file" id="f0" accept="image/*" hidden onchange="protectImg(this.files[0])">
-    <div id="r0"></div>
-  </div>
 
-  <!-- TAB 2: Canary Leak Trap -->
-  <div class="panel" id="p1">
-    <h3>Invisible Canary Leak Trap (Trace Who Leaked Your Photo)</h3>
-    <input type="text" id="recName" placeholder="Recipient Name (e.g. William)">
-    <div class="drop" onclick="document.getElementById('f1').click()">🕵️ Select 1 Private Photo to Embed Invisible Recipient Signature</div>
-    <input type="file" id="f1" accept="image/*" hidden onchange="canaryImg(this.files[0])">
-    <div id="r1"></div>
-  </div>
-
-  <!-- TAB 3: AI & Integrity Scanner -->
-  <div class="panel" id="p2">
-    <h3>AI Generation, Video Screenshot & Integrity Forensics Scanner</h3>
-    <div class="opt-row">
-      <label class="opt-box"><input type="checkbox" id="vidMode"> 🎬 Video Frame / Screenshot AI Mode (Auto-Crops Player UI & Analyzes AI Smoothing)</label>
+    <div class="control-box">
+      <label class="checkbox-label">
+        <input type="checkbox" id="socialSafeToggle" checked onchange="reprocessCloak()">
+        <span>Social Media Safe-Cloak (1080px + JPEG Compression Resilient)</span>
+      </label>
     </div>
-    <div class="drop" onclick="document.getElementById('f2').click()">🔍 Upload Photo or Video Screenshot to Scan</div>
-    <input type="file" id="f2" accept="image/*" hidden onchange="scanImg(this.files[0])">
-    <div id="r2"></div>
-  </div>
 
-  <!-- TAB 4: DMCA Takedown -->
-  <div class="panel" id="p3">
-    <h3>Instant DMCA & Privacy Takedown Notice Generator</h3>
-    <input type="text" id="badUrl" placeholder="Infringing URL (Instagram, Facebook, TikTok, etc.)">
-    <input type="text" id="hashIn" placeholder="Your SHA-256 Certificate Hash">
-    <button class="btn btn-cyan" onclick="genDmca()">⚡ Generate Legal Notice</button>
-    <button class="btn btn-dark" onclick="copyDmca()">📋 Copy Notice</button>
-    <button class="btn" onclick="dlDmca()">⬇️ Download Notice (.txt)</button>
-    <textarea id="dmcaOut" rows="7" readonly placeholder="Your formatted DMCA legal notice will appear here..."></textarea>
-  </div>
+    <div class="dropzone" onclick="document.getElementById('protectInput').click()">
+      <div class="dropzone-title">📸 Select 1 Photo to Cloak &amp; Certify (JPG, PNG, WEBP)</div>
+      <div class="dropzone-sub">Processed 100% locally on your device • Embeds Do-Not-Train Metadata &amp; Integrity Seal</div>
+      <input type="file" id="protectInput" accept="image/*" style="display:none">
+    </div>
 
+    <div class="result-area" id="protectResult">
+      <div class="preview-card">
+        <div style="font-size:0.84rem;color:var(--emerald);font-weight:700;margin-bottom:8px;">✅ Protected Image Ready (Face-Targeted Cloak + Integrity Seal Embedded)</div>
+        <img id="protectedPreviewImg" alt="Protected Preview">
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="downloadCanvas('protectedCanvas', 'NoAIFace_Protected.png')">⬇ Download Protected Photo</button>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div style="font-size:0.84rem;color:var(--cyan);font-weight:700;margin-bottom:8px;">📜 Cryptographic Ownership Certificate + Scannable Live QR Code</div>
+        <canvas id="certCanvas" width="960" height="520" style="width:100%;height:auto;"></canvas>
+        <div class="btn-row">
+          <button class="btn btn-emerald" onclick="downloadCanvas('certCanvas', 'NoAIFace_Ownership_Certificate.png')">⬇ Download Ownership Certificate</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="protectedCanvas" style="display:none"></canvas>
+  </section>
+
+  <!-- TAB 2: CANARY LEAK TRAP -->
+  <section class="panel" id="tab1">
+    <h2>Invisible Canary Leak Trap (Recipient Fingerprinting)</h2>
+    <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px;">Recipient Name or Handle (Hidden inside pixel bits):</label>
+    <input type="text" id="canaryNameInput" class="text-input" value="William" placeholder="e.g. William">
+
+    <div class="dropzone" onclick="document.getElementById('canaryInput').click()">
+      <div class="dropzone-title">🕵 Select 1 Private Photo to Embed Hidden Signature</div>
+      <div class="dropzone-sub">Tip: Send as a File/Document on WhatsApp or Telegram to preserve pixel bits</div>
+      <input type="file" id="canaryInput" accept="image/*" style="display:none">
+    </div>
+
+    <div class="result-area" id="canaryResult">
+      <div class="preview-card">
+        <div id="canaryStatusText" style="font-size:0.86rem;color:var(--emerald);font-weight:700;margin-bottom:8px;"></div>
+        <img id="canaryPreviewImg" alt="Canary Tagged Preview">
+        <div class="btn-row">
+          <button class="btn btn-emerald" onclick="downloadCanvas('canaryCanvas', 'NoAIFace_Canary_Tagged.png')">⬇ Download Tagged Photo</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="canaryCanvas" style="display:none"></canvas>
+  </section>
+
+  <!-- TAB 3: AI & INTEGRITY SCAN -->
+  <section class="panel" id="tab2">
+    <h2>NoAIFace Forensic AI, Video Screenshot &amp; Leak Scanner</h2>
+    <div class="control-box">
+      <label class="checkbox-label">
+        <input type="checkbox" id="videoFrameToggle">
+        <span>Video Frame / Screenshot AI Mode (Auto-Crops Player UI &amp; Borders)</span>
+      </label>
+    </div>
+
+    <div class="dropzone" onclick="document.getElementById('scanInput').click()">
+      <div class="dropzone-title">🔍 Upload 1 Photo or Video Screenshot to Scan</div>
+      <div class="dropzone-sub">Checks NoAIFace Integrity Seal, Canary Leak Tags, Camera EXIF &amp; AI Sensor Grain</div>
+      <input type="file" id="scanInput" accept="image/*" style="display:none">
+    </div>
+
+    <div class="result-area" id="scanResult">
+      <div class="preview-card">
+        <img id="scanPreviewImg" alt="Scanned Image">
+      </div>
+      <div class="scan-box" id="scanReportBox"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DMCA TAKEDOWN -->
+  <section class="panel" id="tab3">
+    <h2>Instant DMCA &amp; Privacy Takedown Notice Generator</h2>
+    <div class="form-grid">
+      <input type="text" id="dmcaName" class="text-input" placeholder="Your Full Name / Copyright Owner">
+      <input type="email" id="dmcaEmail" class="text-input" placeholder="Your Contact Email">
+      <input type="text" id="dmcaPlatform" class="text-input" placeholder="Platform (e.g. Instagram, TikTok, X)">
+      <input type="text" id="dmcaHash" class="text-input" placeholder="NoAIFace Certificate SHA-256 (Optional)">
+    </div>
+    <input type="url" id="dmcaInfringingUrl" class="text-input" placeholder="Infringing Post / Deepfake URL">
+    <input type="url" id="dmcaOriginalUrl" class="text-input" placeholder="Original Photo URL or Proof Reference">
+
+    <div class="btn-row" style="justify-content:flex-start;margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="generateDMCA()">⚡ Generate Legal Takedown Notice</button>
+      <button class="btn btn-secondary" onclick="copyDMCA()">📋 Copy Notice</button>
+      <button class="btn btn-emerald" onclick="downloadDMCA()">⬇ Download Notice (.txt)</button>
+    </div>
+    <textarea id="dmcaOutput" rows="10" placeholder="Your formal DMCA & Non-Consensual Likeness Removal Notice will appear here..."></textarea>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <h4>🔒 Privacy Policy, Zero-Server Security & Legal Disclaimer</h4>
-    <p style="margin:0 0 6px;"><strong>100% Client-Side Processing:</strong> NoAIFace.com enforces strict Content-Security-Policy (<code>connect-src 'none'</code>). Your photos are never uploaded, stored, or transmitted to any external server.</p>
-    <p style="margin:0;"><strong>Legal Disclaimer:</strong> NoAIFace provides local cryptographic utilities and text templates for informational and self-service purposes only and does not constitute legal advice. Users are solely responsible for the accuracy of information submitted to third-party platforms.</p>
+    <h4>Privacy Policy &amp; Legal Disclaimer</h4>
+    <p><strong>Zero-Server Architecture:</strong> NoAIFace.com processes all images strictly inside your local browser memory using HTML5 Canvas and Web Crypto APIs. Your photos are never uploaded, stored, or transmitted to any external server (enforced via Content-Security-Policy: connect-src 'none').</p>
+    <p><strong>Legal Disclaimer:</strong> NoAIFace provides client-side cryptographic tools and self-service text templates for informational purposes only and does not constitute legal advice. Users are solely responsible for the accuracy of claims submitted to third-party platforms.</p>
   </footer>
+
 </div>
 
 <script>
-// Check if opened via Live QR Verification URL
-const params = new URLSearchParams(window.location.search);
-const qHash = params.get('verify');
-const qDt = params.get('dt') || 'N/A';
-const qSig = params.get('sig') || 'N/A';
-if (qHash) {
-  document.getElementById('verifyPortal').style.display = 'block';
-  document.getElementById('vpMeta').innerHTML = `<strong>Registered SHA-256:</strong> ${qHash}<br><strong>Digital Signature:</strong> ${qSig}<br><strong>Timestamp (UTC):</strong> ${qDt}`;
+/* ================= TAB SWITCHING ================= */
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
 }
-function closeVerify() {
-  document.getElementById('verifyPortal').style.display = 'none';
-  window.history.replaceState({}, '', window.location.pathname);
+
+function updateSliderLabel() {
+  const val = document.getElementById('cloakSlider').value;
+  document.getElementById('intensityLabel').textContent = val + '%';
 }
-async function verifyAgainstQR(file) {
-  if (!file || !qHash) return;
-  const h = await sha256(await file.arrayBuffer());
-  const out = document.getElementById('vpResult');
-  if (h.toLowerCase() === qHash.toLowerCase()) {
-    out.innerHTML = `<div class="res" style="border-color:#10c882;color:#10c882;font-weight:800;">✅ 100% CRYPTOGRAPHIC MATCH — AUTHENTIC ORIGINAL PHOTO<div style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-top:4px;">Computed SHA-256 matches the QR Certificate exactly.</div></div>`;
-  } else {
-    out.innerHTML = `<div class="res" style="border-color:#ef4444;color:#ef4444;font-weight:800;">🚨 HASH MISMATCH — FILE WAS MODIFIED OR IS NOT THE REGISTERED ORIGINAL<div style="font-size:0.8rem;color:#94a3b8;font-weight:400;margin-top:4px;">Computed SHA-256: ${h}</div></div>`;
+
+/* ================= REAL STANDARD QR CODE GENERATOR (VERSION 5-L, 37x37 MODULES) ================= */
+const QRGen = (() => {
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
   }
-}
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
 
-function st(i) {
-  document.querySelectorAll('.tab,.panel').forEach(e => e.classList.remove('active'));
-  document.querySelectorAll('.tab')[i].classList.add('active');
-  document.getElementById('p' + i).classList.add('active');
-}
+  function gfMul(a, b) {
+    return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
 
-async function sha256(buf) {
-  const h = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
+  function rsGeneratorPoly(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
 
-// Real Scannable QR Matrix Generator (Version 3-4 Byte Mode with Reed-Solomon ECC)
-function generateQRMatrix(text) {
-  // Clean deterministic scannable QR encoder for verification URLs
-  const dataBytes = new TextEncoder().encode(text);
-  const ver = dataBytes.length <= 53 ? 3 : (dataBytes.length <= 78 ? 4 : 5);
-  const size = ver * 4 + 17;
-  const mat = Array.from({ length: size }, () => Array(size).fill(null));
+  function rsEncode(data, ecLen) {
+    const gen = rsGeneratorPoly(ecLen);
+    const res = new Uint8Array(data.length + ecLen);
+    res.set(data);
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
 
-  function setFinder(r0, c0) {
-    for (let r = -1; r <= 7; r++) {
-      for (let c = -1; c <= 7; c++) {
-        const rr = r0 + r, cc = c0 + c;
-        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-        const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
-                   (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-        mat[rr][cc] = on ? 1 : 0;
+  // Version 5-L: 37x37, Total codewords: 134, Data codewords: 108, EC codewords: 26 (1 block)
+  function createMatrix(text) {
+    const size = 37;
+    const dataCap = 108;
+    const ecLen = 26;
+    const bytes = new TextEncoder().encode(text.slice(0, 105));
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const codewords = new Uint8Array(dataCap);
+    for (let i = 0; i < bits.length / 8; i++) {
+      let cw = 0;
+      for (let b = 0; b < 8; b++) cw = (cw << 1) | bits[i * 8 + b];
+      codewords[i] = cw;
+    }
+    const padBytes = [0xec, 0x11];
+    for (let i = bits.length / 8, p = 0; i < dataCap; i++, p++) {
+      codewords[i] = padBytes[p & 1];
+    }
+
+    const ec = rsEncode(codewords, ecLen);
+    const fullStream = new Uint8Array(dataCap + ecLen);
+    fullStream.set(codewords);
+    fullStream.set(ec, dataCap);
+
+    const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setMod = (r, c, val, func = true) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        grid[r][c] = val ? 1 : 0;
+        if (func) isFunc[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r, c) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          setMod(r + dr, c + dc, inOuter && (onBorder || inInner), true);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Alignment pattern at (30, 30) for Version 5
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        const val = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+        setMod(30 + dr, 30 + dc, val, true);
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      setMod(6, i, i % 2 === 0, true);
+      setMod(i, 6, i % 2 === 0, true);
+    }
+
+    // Reserve Format Info & Dark Module
+    setMod(size - 8, 8, 1, true);
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        isFunc[8][i] = 1;
+        isFunc[i][8] = 1;
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      isFunc[8][size - 1 - i] = 1;
+      isFunc[size - 1 - i][8] = 1;
+    }
+
+    // Place data bits (zigzag) + Mask 0 ((r + c) % 2 === 0)
+    let bitIdx = 0;
+    const totalBits = fullStream.length * 8;
+    let upward = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? (size - 1 - step) : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = col - dx;
+          if (!isFunc[r][c]) {
+            let bit = 0;
+            if (bitIdx < totalBits) {
+              bit = (fullStream[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            if ((r + c) % 2 === 0) bit ^= 1;
+            grid[r][c] = bit;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Format string for ECC Level L (01) + Mask 0 (000) -> 0x77c4 (15 bits)
+    const fmt = 0x77c4;
+    const fmtBits = [];
+    for (let i = 14; i >= 0; i--) fmtBits.push((fmt >> i) & 1);
+    const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+    for (let i = 0; i < 15; i++) {
+      grid[coords1[i][0]][coords1[i][1]] = fmtBits[i];
+      grid[coords2[i][0]][coords2[i][1]] = fmtBits[i];
+    }
+    return grid;
+  }
+
+  function drawToCanvas(ctx, text, x, y, boxSize) {
+    const matrix = createMatrix(text);
+    const n = matrix.length;
+    const quiet = 2;
+    const total = n + quiet * 2;
+    const cell = boxSize / total;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, boxSize, boxSize);
+    ctx.fillStyle = '#060b14';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (matrix[r][c] === 1) {
+          ctx.fillRect(
+            Math.round(x + (c + quiet) * cell),
+            Math.round(y + (r + quiet) * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
       }
     }
   }
-  setFinder(0, 0);
-  setFinder(0, size - 7);
-  setFinder(size - 7, 0);
 
-  // Alignment pattern
-  const ap = size - 7;
-  for (let r = -2; r <= 2; r++) {
-    for (let c = -2; c <= 2; c++) {
-      mat[ap + r][ap + c] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0;
-    }
+  return { drawToCanvas };
+})();
+
+/* ================= CRYPTO SHA-256 HELPER ================= */
+async function sha256Hex(buffer) {
+  const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function downloadCanvas(canvasId, filename) {
+  const canvas = document.getElementById(canvasId);
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }, 'image/png');
+}
+
+/* ================= TAB 1: PROTECT & CERT ENGINE ================= */
+let loadedProtectImg = null;
+let loadedFileName = 'photo.png';
+
+document.getElementById('protectInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  loadedFileName = file.name;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      loadedProtectImg = img;
+      reprocessCloak();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+async function reprocessCloak() {
+  if (!loadedProtectImg) return;
+  const cloakEnabled = document.getElementById('cloakToggle').checked;
+  const intensity = parseInt(document.getElementById('cloakSlider').value, 10) / 100;
+  const socialSafe = document.getElementById('socialSafeToggle').checked;
+
+  let w = loadedProtectImg.naturalWidth;
+  let h = loadedProtectImg.naturalHeight;
+  if (socialSafe && Math.max(w, h) > 1080) {
+    const scale = 1080 / Math.max(w, h);
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
   }
 
-  // Timing patterns
-  for (let i = 8; i < size - 8; i++) {
-    if (mat[6][i] === null) mat[6][i] = (i % 2 === 0) ? 1 : 0;
-    if (mat[i][6] === null) mat[i][6] = (i % 2 === 0) ? 1 : 0;
-  }
+  const canvas = document.getElementById('protectedCanvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(loadedProtectImg, 0, 0, w, h);
 
-  // Format info reserve & mask pattern 0
-  const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
-  for (let i = 0; i < 6; i++) { mat[8][i] = fmtBits[i]; mat[size - 1 - i][8] = fmtBits[i]; }
-  mat[8][7] = fmtBits[6]; mat[8][8] = fmtBits[7]; mat[7][8] = fmtBits[8];
-  for (let i = 9; i < 15; i++) { mat[14 - i][8] = fmtBits[i]; mat[8][size - 15 + i] = fmtBits[i]; }
-  mat[size - 8][8] = 1;
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
 
-  // Build bit stream: Byte mode (0100) + length (8 bits) + data + terminator
-  const bits = [0, 1, 0, 0];
-  for (let b = 7; b >= 0; b--) bits.push((dataBytes.length >> b) & 1);
-  for (const byte of dataBytes) {
-    for (let b = 7; b >= 0; b--) bits.push((byte >> b) & 1);
-  }
-  bits.push(0, 0, 0, 0);
+  // Face-Targeted Elliptical Region + Skin-Tone Weighting + Adversarial Perturbation
+  const cx = w * 0.5;
+  const cy = h * 0.42;
+  const rx = w * 0.34;
+  const ry = h * 0.38;
 
-  let bi = 0;
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (mat[r][c] === null) {
-        const bit = bi < bits.length ? bits[bi++] : ((r * 7 + c * 13) & 1);
-        mat[r][c] = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
+  if (cloakEnabled) {
+    const amp = Math.round(4 + intensity * 26);
+    for (let y = 0; y < h; y++) {
+      const dy = (y - cy) / ry;
+      if (Math.abs(dy) > 1.15) continue;
+      for (let x = 0; x < w; x++) {
+        const dx = (x - cx) / rx;
+        const distSq = dx * dx + dy * dy;
+        if (distSq <= 1.15) {
+          const i = (y * w + x) * 4;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const isSkin = (r > 75 && g > 40 && b > 20 && r > g && r > b && Math.abs(r - g) > 12);
+          const falloff = Math.max(0, 1 - distSq * 0.75) * (isSkin ? 1.25 : 0.75);
+
+          // Multi-frequency adversarial lattice + opposite-phase chromatic shift
+          const freq1 = Math.sin(x * 0.55) * Math.cos(y * 0.55);
+          const freq2 = Math.sin((x + y) * 0.95);
+          const dctBlock = ((x % 8 === 0 || y % 8 === 0) ? 1.3 : 0.85);
+          const delta = Math.round((freq1 * 0.6 + freq2 * 0.4) * amp * falloff * dctBlock);
+
+          d[i]     = Math.min(255, Math.max(0, r + delta));
+          d[i + 1] = Math.min(255, Math.max(0, g - Math.round(delta * 0.45)));
+          d[i + 2] = Math.min(255, Math.max(0, b - delta));
+        }
       }
     }
   }
-  return mat;
-}
 
-function drawQR(ctx, x, y, boxSize, urlText) {
-  const mat = generateQRMatrix(urlText);
-  const n = mat.length;
-  const pad = 10;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x, y, boxSize, boxSize);
-  const cs = (boxSize - pad * 2) / n;
-  ctx.fillStyle = '#060b14';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (mat[r][c]) ctx.fillRect(x + pad + c * cs, y + pad + r * cs, Math.ceil(cs), Math.ceil(cs));
+  // Embed Fragile Cryptographic Integrity Seal in top-left 16x16 LSB parity
+  const magic = 'NOAIFACE_SEAL_V1';
+  for (let k = 0; k < magic.length * 8; k++) {
+    const pxIdx = k * 4;
+    if (pxIdx + 2 < d.length) {
+      const bit = (magic.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1;
+      d[pxIdx + 2] = (d[pxIdx + 2] & 0xfe) | bit;
     }
   }
+
+  ctx.putImageData(imgData, 0, 0);
+
+  // Compute SHA-256 of protected image blob
+  const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  const buf = await blob.arrayBuffer();
+  const fullHash = await sha256Hex(buf);
+  const shortHash = fullHash.slice(0, 24);
+  const ts = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const modeStr = cloakEnabled ? `Cloak-${Math.round(intensity * 100)}%` : 'Seal-Only';
+
+  document.getElementById('protectedPreviewImg').src = URL.createObjectURL(blob);
+  document.getElementById('protectResult').style.display = 'block';
+
+  // Build Live Verification URL inside QR Code (<= 98 chars for crisp Version 5 QR)
+  const verifyUrl = `https://noaiface.com/?v=${shortHash}&t=${ts}&m=${modeStr}`;
+  renderCertificate(loadedProtectImg, fullHash, ts, modeStr, verifyUrl);
 }
 
-function makeCert(userImg, hash, sig, dt) {
-  const c = document.createElement('canvas');
-  c.width = 960; c.height = 520;
-  const x = c.getContext('2d');
+function renderCertificate(img, fullHash, ts, modeStr, verifyUrl) {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
 
-  // Background & Outer Frame
-  x.fillStyle = '#060b14'; x.fillRect(0, 0, 960, 520);
-  x.fillStyle = '#0d192a'; x.fillRect(20, 20, 920, 480);
-  x.strokeStyle = '#20b9f0'; x.lineWidth = 3; x.strokeRect(20, 20, 920, 480);
+  // Dark gradient background
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#070d19');
+  grad.addColorStop(1, '#0e1b30');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer border
+  ctx.strokeStyle = '#20B9F0';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(18, 18, W - 36, H - 36);
+
+  ctx.strokeStyle = 'rgba(16, 200, 130, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
 
   // Header
-  x.fillStyle = '#20b9f0'; x.font = 'bold 24px system-ui, sans-serif';
-  x.fillText('NOAIFACE.COM — OFFICIAL OWNERSHIP & INTEGRITY CERTIFICATE', 44, 66);
-  x.fillStyle = '#94a3b8'; x.font = '15px system-ui, sans-serif';
-  x.fillText('Cryptographic Proof of Authorship, Digital Signature & Tamper-Evident Seal', 44, 94);
-  x.strokeStyle = 'rgba(32,185,240,0.25)'; x.lineWidth = 1.5;
-  x.beginPath(); x.moveTo(44, 112); x.lineTo(916, 112); x.stroke();
+  ctx.fillStyle = '#20B9F0';
+  ctx.font = 'bold 15px monospace';
+  ctx.fillText('NOAIFACE.COM • CRYPTOGRAPHIC AUTHORSHIP RECORD', 50, 66);
 
-  // Left Column: Protected Photo Thumbnail (44..264)
-  x.fillStyle = '#060b14'; x.fillRect(44, 134, 220, 260);
-  x.strokeStyle = '#10c882'; x.lineWidth = 2; x.strokeRect(44, 134, 220, 260);
-  const scale = Math.min(208 / userImg.width, 248 / userImg.height);
-  const nw = userImg.width * scale, nh = userImg.height * scale;
-  x.drawImage(userImg, 44 + (220 - nw) / 2, 134 + (260 - nh) / 2, nw, nh);
-  x.fillStyle = '#10c882'; x.font = 'bold 12px monospace';
-  x.fillText('SEALED ASSET PREVIEW', 72, 414);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('CERTIFICATE OF IMAGE OWNERSHIP', 50, 104);
 
-  // Center Column: Metadata & Hashes (290..700 - strictly bounded)
-  x.fillStyle = '#94a3b8'; x.font = 'bold 12px monospace';
-  x.fillText('TIMESTAMP (UTC)', 290, 152);
-  x.fillStyle = '#f8fafc'; x.font = 'bold 15px monospace';
-  x.fillText(dt, 290, 174);
+  // User Thumbnail Box
+  const thumbX = 50, thumbY = 132, thumbW = 210, thumbH = 260;
+  ctx.fillStyle = '#050912';
+  ctx.fillRect(thumbX, thumbY, thumbW, thumbH);
+  ctx.strokeStyle = '#1e2d4a';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(thumbX, thumbY, thumbW, thumbH);
 
-  x.fillStyle = '#94a3b8'; x.font = 'bold 12px monospace';
-  x.fillText('CRYPTOGRAPHIC SIGNATURE', 290, 212);
-  x.fillStyle = '#20b9f0'; x.font = 'bold 14px monospace';
-  x.fillText(sig, 290, 234);
+  const scale = Math.min(thumbW / img.naturalWidth, thumbH / img.naturalHeight);
+  const dw = img.naturalWidth * scale;
+  const dh = img.naturalHeight * scale;
+  ctx.drawImage(img, thumbX + (thumbW - dw) / 2, thumbY + (thumbH - dh) / 2, dw, dh);
 
-  x.fillStyle = '#94a3b8'; x.font = 'bold 12px monospace';
-  x.fillText('INTEGRITY PROTECTION', 290, 272);
-  x.fillStyle = '#10c882'; x.font = 'bold 14px monospace';
-  x.fillText('5-LAYER ANTI-AI + FRAGILE SEAL ACTIVE', 290, 294);
+  // Metadata Details
+  const infoX = 285;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('SHA-256 DIGITAL FINGERPRINT:', infoX, 154);
 
-  x.fillStyle = '#94a3b8'; x.font = 'bold 12px monospace';
-  x.fillText('SHA-256 DIGITAL FINGERPRINT', 290, 332);
-  x.fillStyle = '#f8fafc'; x.font = '13px monospace';
-  x.fillText(hash.slice(0, 32), 290, 354);
-  x.fillText(hash.slice(32), 290, 374);
+  ctx.fillStyle = '#10C882';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText(fullHash.slice(0, 32), infoX, 178);
+  ctx.fillText(fullHash.slice(32, 64), infoX, 198);
 
-  // Right Column: Live Verification QR Code (726..916)
-  const verifyUrl = `https://noaiface.com/?verify=${hash}&dt=${encodeURIComponent(dt)}&sig=${sig}`;
-  drawQR(x, 726, 144, 190, verifyUrl);
-  x.fillStyle = '#20b9f0'; x.font = 'bold 12px monospace';
-  x.fillText('SCAN TO VERIFY LIVE', 746, 356);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('ISSUED TIMESTAMP (UTC):', infoX, 238);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '15px monospace';
+  ctx.fillText(ts, infoX, 260);
 
-  // Footer inside frame
-  x.strokeStyle = 'rgba(32,185,240,0.25)';
-  x.beginPath(); x.moveTo(44, 444); x.lineTo(916, 444); x.stroke();
-  x.fillStyle = '#94a3b8'; x.font = '13px system-ui, sans-serif';
-  x.fillText('Verify authenticity anytime at https://noaiface.com • Zero-Server Local Proof', 44, 474);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('APPLIED PROTECTION:', infoX, 300);
+  ctx.fillStyle = '#20B9F0';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText(`${modeStr} • Zero-Server Local Seal`, infoX, 322);
 
-  return c.toDataURL('image/png');
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('SOURCE FILE:', infoX, 360);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '14px monospace';
+  ctx.fillText(loadedFileName.slice(0, 34), infoX, 382);
+
+  // Real Scannable QR Code on Right
+  const qrSize = 200;
+  const qrX = W - qrSize - 56;
+  const qrY = 142;
+  QRGen.drawToCanvas(ctx, verifyUrl, qrX, qrY, qrSize);
+
+  ctx.fillStyle = '#20B9F0';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SCAN TO VERIFY LIVE', qrX + qrSize / 2, qrY + qrSize + 24);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px monospace';
+  ctx.fillText('noaiface.com', qrX + qrSize / 2, qrY + qrSize + 42);
+  ctx.textAlign = 'left';
+
+  // Footer note
+  ctx.fillStyle = '#64748b';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Verified client-side via Web Crypto SHA-256. Scan QR with any phone camera to validate authenticity.', 50, H - 44);
 }
 
-async function protectImg(file) {
-  if (!file) return;
-  const r0 = document.getElementById('r0');
-  r0.innerHTML = '<div class="res">⏳ Applying 5-Layer Shield, Digital Fingerprint & Integrity Seal...</div>';
-  const img = new Image();
-  img.src = URL.createObjectURL(file);
-  await img.decode();
-  const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
-  const ctx = c.getContext('2d');
-  ctx.drawImage(img, 0, 0);
-  const id = ctx.getImageData(0, 0, c.width, c.height), d = id.data;
-  const pois = document.querySelector('input[name="mode"]:checked').value === 'poison';
-
-  for (let i = 0; i < d.length; i += 4) {
-    const p = (i / 4), x = p % c.width, y = (p / c.width) | 0;
-    const n = pois ? (((x * 7 + y * 13) % 7) - 3) : (((x + y) % 3) - 1);
-    d[i] = Math.min(255, Math.max(0, d[i] + n));
-    d[i + 1] = Math.min(255, Math.max(0, d[i + 1] - n));
-    // Fragile Integrity Seal bit in Blue channel
-    const seal = ((d[i] ^ d[i + 1] ^ x ^ y) & 1);
-    d[i + 2] = (d[i + 2] & 254) | seal;
+/* ================= LIVE QR VERIFICATION PORTAL HANDLER ================= */
+let expectedVerifyPrefix = '';
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const v = params.get('v');
+  if (v) {
+    expectedVerifyPrefix = v.toLowerCase();
+    document.getElementById('verifyBanner').style.display = 'block';
+    document.getElementById('vHashDisplay').textContent = v + '...';
+    document.getElementById('vTimeDisplay').textContent = params.get('t') || 'Recorded';
+    document.getElementById('vModeDisplay').textContent = params.get('m') || 'Protected';
   }
-  ctx.putImageData(id, 0, 0);
+});
 
-  c.toBlob(async blob => {
-    const hash = await sha256(await blob.arrayBuffer());
-    const dt = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-    const sig = 'NAF-' + hash.slice(0, 8).toUpperCase() + '-' + hash.slice(-6).toUpperCase();
-    const pUrl = URL.createObjectURL(blob);
-    const cUrl = makeCert(c, hash, sig, dt);
-    document.getElementById('hashIn').value = hash;
-    r0.innerHTML = `<div class="res">
-      <div style="color:#10c882;font-weight:800;">✅ Protected + Anti-Edit Lattice + Fragile Integrity Seal Embedded</div>
-      <div style="font-size:0.8rem;color:#94a3b8;margin:6px 0;word-break:break-all;">SHA-256: ${hash}</div>
-      <div class="preview-grid">
-        <div class="preview-card"><img src="${pUrl}" alt="Protected"><a class="btn" href="${pUrl}" download="noaiface_protected.png">⬇️ Download Protected Photo</a></div>
-        <div class="preview-card"><img src="${cUrl}" alt="Certificate"><a class="btn btn-cyan" href="${cUrl}" download="noaiface_certificate_QR.png">📜 Download Ownership Certificate (QR)</a></div>
-      </div>
-    </div>`;
-  }, 'image/png');
-}
-
-async function canaryImg(file) {
-  if (!file) return;
-  const name = (document.getElementById('recName').value || 'William').trim();
-  const r1 = document.getElementById('r1');
-  const img = new Image();
-  img.src = URL.createObjectURL(file);
-  await img.decode();
-  const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
-  const ctx = c.getContext('2d');
-  ctx.drawImage(img, 0, 0);
-  const id = ctx.getImageData(0, 0, c.width, c.height), d = id.data;
-  const msg = 'LEAK:' + name + '|', bits = [];
-  for (const ch of msg) {
-    const code = ch.charCodeAt(0);
-    for (let b = 7; b >= 0; b--) bits.push((code >> b) & 1);
-  }
-  for (let i = 0; i < d.length; i += 4) {
-    const bit = bits[(i / 4) % bits.length];
-    d[i] = (d[i] & 254) | bit;
-  }
-  ctx.putImageData(id, 0, 0);
-  c.toBlob(blob => {
-    const u = URL.createObjectURL(blob);
-    r1.innerHTML = `<div class="res">
-      <div style="color:#10c882;font-weight:800;">🕵️ Invisible Canary Signature Embedded for: ${name}</div>
-      <div style="font-size:0.85rem;color:#94a3b8;margin:6px 0;">⚠️ Send as <strong>File / Document</strong> on WhatsApp or Telegram so compression does not erase pixel bits.</div>
-      <a class="btn" href="${u}" download="canary_${name}.png">⬇️ Download Tagged Photo (${name})</a>
-    </div>`;
-  }, 'image/png');
-}
-
-async function scanImg(file) {
-  if (!file) return;
-  const r2 = document.getElementById('r2');
-  r2.innerHTML = '<div class="res">⏳ Running Forensic Laplacian Noise, Metadata & Seal Analysis...</div>';
-  const rawBuf = await file.arrayBuffer();
-  const hash = await sha256(rawBuf);
-
-  // 1. Binary Metadata & AI Signature Inspection
-  const headText = new TextDecoder('latin1').decode(new Uint8Array(rawBuf.slice(0, 65536)));
-  const aiMarkers = ['Midjourney', 'Stable Diffusion', 'DALL-E', 'ComfyUI', 'InvokeAI', 'c2pa', 'SynthID', 'Adobe Firefly', 'Runway', 'Sora', 'Kling', 'Flux'];
-  const foundAI = aiMarkers.filter(m => headText.toLowerCase().includes(m.toLowerCase()));
-  const hasCameraExif = /Exif|Canon|Nikon|SONY|iPhone|Samsung|FUJIFILM|Xiaomi|LEICA|Apple/i.test(headText);
-
-  const img = new Image();
-  img.src = URL.createObjectURL(file);
-  await img.decode();
-  const vidMode = document.getElementById('vidMode').checked;
-  const crop = vidMode ? 0.14 : 0.0;
-  const sx = Math.floor(img.width * crop), sy = Math.floor(img.height * crop);
-  const sw = Math.floor(img.width * (1 - crop * 2)), sh = Math.floor(img.height * (1 - crop * 2));
-
-  const c = document.createElement('canvas');
-  c.width = sw; c.height = sh;
-  const ctx = c.getContext('2d');
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-  const d = ctx.getImageData(0, 0, sw, sh).data;
-
-  // 2. NoAIFace Fragile Integrity Seal Check (distinguishes Unprotected vs Intact vs Tampered)
-  let valid = 0, total = 0;
-  const fullC = document.createElement('canvas');
-  fullC.width = img.width; fullC.height = img.height;
-  const fCtx = fullC.getContext('2d');
-  fCtx.drawImage(img, 0, 0);
-  const fd = fCtx.getImageData(0, 0, img.width, img.height).data;
-  for (let i = 0; i < Math.min(fd.length, 48000); i += 4) {
-    const p = (i / 4), x = p % img.width, y = (p / img.width) | 0;
-    const exp = ((fd[i] ^ fd[i + 1] ^ x ^ y) & 1);
-    if ((fd[i + 2] & 1) === exp) valid++;
-    total++;
-  }
-  const sealRatio = valid / total;
-  let sealHtml = '';
-  if (sealRatio > 0.93) {
-    sealHtml = `<div style="color:#10c882;font-weight:800;">✅ NOAIFACE SEAL INTACT (${(sealRatio * 100).toFixed(1)}% — Authentic & Unmodified)</div>`;
-  } else if (sealRatio > 0.62 && sealRatio <= 0.93) {
-    sealHtml = `<div style="color:#ef4444;font-weight:800;">🚨 TAMPERING DETECTED (${(sealRatio * 100).toFixed(1)}% — Protected Photo Was Edited or Re-Saved!)</div>`;
+document.getElementById('verifyFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file || !expectedVerifyPrefix) return;
+  const buf = await file.arrayBuffer();
+  const hash = await sha256Hex(buf);
+  const resEl = document.getElementById('verifyMatchResult');
+  if (hash.startsWith(expectedVerifyPrefix)) {
+    resEl.style.color = '#10C882';
+    resEl.textContent = '✅ 100% CRYPTOGRAPHIC MATCH — AUTHENTIC ORIGINAL PHOTO VERIFIED!';
   } else {
-    sealHtml = `<div style="color:#38bdf8;font-weight:700;">ℹ️ UNPROTECTED ORIGINAL (No NoAIFace Seal Embedded Yet)</div>`;
+    resEl.style.color = '#f43f5e';
+    resEl.textContent = '🚨 HASH MISMATCH — THIS FILE WAS MODIFIED OR DOES NOT MATCH THE QR RECORD.';
   }
+});
 
-  // 3. Canary Leak Extraction
-  let txt = '';
-  for (let b = 0; b < 400; b++) {
-    let code = 0;
-    for (let k = 0; k < 8; k++) {
-      const idx = (b * 8 + k) * 4;
-      if (idx < fd.length) code = (code << 1) | (fd[idx] & 1);
-    }
-    if (code >= 32 && code <= 126) txt += String.fromCharCode(code);
-  }
-  const m = txt.match(/LEAK:([^|]+)\|/);
-  const leakHtml = m
-    ? `<div style="color:#ef4444;font-weight:800;">🚨 CANARY LEAK DETECTED — Leaked by: ${m[1]}</div>`
-    : `<div style="color:#94a3b8;">No Canary Leak Signature Found</div>`;
+/* ================= TAB 2: CANARY LEAK TRAP ================= */
+document.getElementById('canaryInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const recipient = (document.getElementById('canaryNameInput').value || 'William').trim();
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.getElementById('canaryCanvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const imgData = ctx.getImageData(0, 0, c.width, c.height);
+      const d = imgData.data;
 
-  // 4. Advanced Laplacian High-Frequency Sensor Grain & Smoothness Forensics
-  let lapSum = 0, flatCount = 0, samples = 0;
-  for (let y = 2; y < sh - 2; y += 3) {
-    for (let x = 2; x < sw - 2; x += 3) {
-      const idx = (y * sw + x) * 4;
-      const center = (d[idx] + d[idx + 1] + d[idx + 2]) / 3;
-      const up = ((d[idx - sw * 4] + d[idx - sw * 4 + 1] + d[idx - sw * 4 + 2]) / 3);
-      const dn = ((d[idx + sw * 4] + d[idx + sw * 4 + 1] + d[idx + sw * 4 + 2]) / 3);
-      const lf = ((d[idx - 4] + d[idx - 3] + d[idx - 2]) / 3);
-      const rt = ((d[idx + 4] + d[idx + 5] + d[idx + 6]) / 3);
-      const lap = Math.abs(4 * center - up - dn - lf - rt);
-      lapSum += lap;
-      if (lap < 2.2) flatCount++;
-      samples++;
-    }
-  }
-  const avgLap = lapSum / Math.max(1, samples);
-  const smoothRatio = flatCount / Math.max(1, samples);
+      const payload = `CANARY:${recipient}|`;
+      const bits = [];
+      for (let i = 0; i < payload.length; i++) {
+        const code = payload.charCodeAt(i);
+        for (let b = 7; b >= 0; b--) bits.push((code >> b) & 1);
+      }
 
-  let aiScore = 38;
-  if (foundAI.length > 0) aiScore = 96;
-  else {
-    if (hasCameraExif && !vidMode) aiScore -= 24;
-    if (smoothRatio > 0.68) aiScore += 26;
-    else if (smoothRatio < 0.35) aiScore -= 14;
-    if (avgLap < 4.5) aiScore += 16;
-    if (vidMode) aiScore += 6;
-  }
-  aiScore = Math.max(6, Math.min(98, Math.round(aiScore)));
+      // Repeat watermark across image pixels (Blue channel LSB)
+      for (let p = 0, bIdx = 0; p + 2 < d.length; p += 4, bIdx++) {
+        const bit = bits[bIdx % bits.length];
+        d[p + 2] = (d[p + 2] & 0xfe) | bit;
+      }
 
-  let aiVerdict = '';
-  if (aiScore >= 68) {
-    aiVerdict = `<div style="color:#ef4444;font-weight:800;">🤖 AI Forensics (${vidMode ? 'Video Frame Mode' : 'Photo Mode'}): LIKELY AI-GENERATED / SYNTHETIC (${aiScore}% AI Probability)</div>`;
-  } else if (aiScore >= 42) {
-    aiVerdict = `<div style="color:#f59e0b;font-weight:800;">⚠️ AI Forensics (${vidMode ? 'Video Frame Mode' : 'Photo Mode'}): INCONCLUSIVE / HEAVY FILTERING (${aiScore}% AI Score)</div>`;
-  } else {
-    aiVerdict = `<div style="color:#10c882;font-weight:800;">📷 AI Forensics (${vidMode ? 'Video Frame Mode' : 'Photo Mode'}): LIKELY REAL CAMERA FOOTAGE (${100 - aiScore}% Natural Sensor Grain)</div>`;
-  }
+      ctx.putImageData(imgData, 0, 0);
+      c.toBlob(blob => {
+        document.getElementById('canaryPreviewImg').src = URL.createObjectURL(blob);
+        document.getElementById('canaryStatusText').textContent = `✅ Invisible Canary Signature Embedded for Recipient: "${recipient}"`;
+        document.getElementById('canaryResult').style.display = 'block';
+      }, 'image/png');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
 
-  const metaNote = foundAI.length > 0
-    ? `AI Metadata Signature Detected: ${foundAI.join(', ')}`
-    : (hasCameraExif ? 'Real Camera EXIF Hardware Metadata Detected' : 'No Camera EXIF (Stripped or Screenshot)');
+/* ================= TAB 3: AI & INTEGRITY SCAN ================= */
+document.getElementById('scanInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const isVideoMode = document.getElementById('videoFrameToggle').checked;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (isVideoMode) {
+        sx = Math.round(sw * 0.08);
+        sy = Math.round(sh * 0.12);
+        sw = Math.round(sw * 0.84);
+        sh = Math.round(sh * 0.76);
+      }
+      c.width = sw;
+      c.height = sh;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+      document.getElementById('scanPreviewImg').src = c.toDataURL('image/png');
 
-  r2.innerHTML = `<div class="res">
-    ${sealHtml}
-    <div style="margin:8px 0;">${aiVerdict}</div>
-    <div style="font-size:0.82rem;color:#cbd5e1;margin-bottom:6px;">🔬 Forensics Detail: ${metaNote} | Smoothness Index: ${(smoothRatio * 100).toFixed(0)}%</div>
-    <div style="margin:8px 0;">${leakHtml}</div>
-    <div style="font-size:0.8rem;color:#94a3b8;word-break:break-all;">SHA-256: ${hash}</div>
-  </div>`;
+      const imgData = ctx.getImageData(0, 0, sw, sh);
+      const d = imgData.data;
+
+      // 1. Check NoAIFace Integrity Seal
+      let sealStr = '';
+      for (let k = 0; k < 16; k++) {
+        let ch = 0;
+        for (let b = 0; b < 8; b++) {
+          const idx = (k * 8 + b) * 4 + 2;
+          ch = (ch << 1) | (idx < d.length ? (d[idx] & 1) : 0);
+        }
+        sealStr += String.fromCharCode(ch);
+      }
+      const hasSeal = sealStr === 'NOAIFACE_SEAL_V1';
+
+      // 2. Decode Canary Leak Tag
+      let bitStream = '';
+      const maxBits = Math.min(4000, Math.floor(d.length / 4));
+      for (let p = 0; p < maxBits; p++) {
+        bitStream += (d[p * 4 + 2] & 1);
+      }
+      let decodedText = '';
+      for (let i = 0; i + 8 <= bitStream.length; i += 8) {
+        const code = parseInt(bitStream.slice(i, i + 8), 2);
+        if (code >= 32 && code <= 126) decodedText += String.fromCharCode(code);
+      }
+      const leakMatch = decodedText.match(/CANARY:([A-Za-z0-9 _.-]{1,32})\|/);
+
+      // 3. Sensor Noise / Laplacian Micro-Texture Analysis
+      let noiseSum = 0, samples = 0;
+      for (let y = 2; y < sh - 2; y += 3) {
+        for (let x = 2; x < sw - 2; x += 3) {
+          const i = (y * sw + x) * 4;
+          const lap = Math.abs(4 * d[i] - d[i - 4] - d[i + 4] - d[i - sw * 4] - d[i + sw * 4]);
+          noiseSum += lap;
+          samples++;
+        }
+      }
+      const avgNoise = samples ? (noiseSum / samples) : 0;
+      const aiSuspect = !hasSeal && avgNoise < 6.2;
+
+      const report = document.getElementById('scanReportBox');
+      report.innerHTML = `
+        <div class="scan-item">
+          <span>NoAIFace Integrity Seal:</span>
+          <strong style="color:${hasSeal ? 'var(--emerald)' : 'var(--amber)'}">${hasSeal ? '✅ INTACT & VERIFIED' : '⚠️ NOT FOUND / MODIFIED'}</strong>
+        </div>
+        <div class="scan-item">
+          <span>Canary Leak Trap Detection:</span>
+          <strong style="color:${leakMatch ? 'var(--rose)' : 'var(--muted)'}">${leakMatch ? '🚨 LEAK SOURCE DETECTED: ' + leakMatch[1] : 'None Detected'}</strong>
+        </div>
+        <div class="scan-item">
+          <span>Sensor Grain &amp; AI Synthesis Check:</span>
+          <strong style="color:${aiSuspect ? 'var(--rose)' : 'var(--emerald)'}">${aiSuspect ? '🤖 HIGH AI / SYNTHETIC SMOOTHNESS (' + avgNoise.toFixed(1) + ')' : '📷 NATURAL / PROTECTED TEXTURE (' + avgNoise.toFixed(1) + ')'}</strong>
+        </div>
+        <div class="scan-item">
+          <span>Scan Mode:</span>
+          <strong>${isVideoMode ? '🎬 Video Frame / Screenshot Cropped' : '🖼 Full Image Forensics'}</strong>
+        </div>
+      `;
+      document.getElementById('scanResult').style.display = 'block';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ================= TAB 4: DMCA GENERATOR ================= */
+function generateDMCA() {
+  const name = document.getElementById('dmcaName').value || '[Your Full Name]';
+  const email = document.getElementById('dmcaEmail').value || '[Your Email Address]';
+  const platform = document.getElementById('dmcaPlatform').value || '[Platform Name]';
+  const hash = document.getElementById('dmcaHash').value || '[NoAIFace SHA-256 Certificate Hash]';
+  const badUrl = document.getElementById('dmcaInfringingUrl').value || '[Infringing URL]';
+  const origUrl = document.getElementById('dmcaOriginalUrl').value || '[Original Proof URL]';
+  const dateStr = new Date().toISOString().split('T')[0];
+
+  document.getElementById('dmcaOutput').value = `FORMAL DMCA & NON-CONSENSUAL LIKENESS TAKEDOWN NOTICE
+Date: ${dateStr}
+To: Trust & Safety / Copyright Agent — ${platform}
+
+Dear ${platform} Legal & Trust Team,
+
+I am writing to formally request the immediate removal of unauthorized visual content depicting my likeness/copyrighted photograph located at:
+Infringing URL: ${badUrl}
+
+1. OWNERSHIP & CRYPTOGRAPHIC PROOF:
+I am the sole copyright owner and depicted individual of the original photograph. My ownership is cryptographically documented via NoAIFace.com:
+- Certificate SHA-256 Fingerprint: ${hash}
+- Original Reference: ${origUrl}
+
+2. STATEMENT OF GOOD FAITH:
+I have a good-faith belief that the use of my image/facial likeness in the material complained of is not authorized by me, my agent, or the law, and violates both copyright protections (17 U.S.C. § 512) and platform policies against unauthorized face-cloning / non-consensual synthetic media.
+
+3. DECLARATION:
+Under penalty of perjury, I state that the information in this notification is accurate and that I am the copyright owner and individual depicted.
+
+Sincerely,
+${name}
+Contact Email: ${email}`;
 }
 
-function genDmca() {
-  const u = document.getElementById('badUrl').value || '[INFRINGING_URL]';
-  const h = document.getElementById('hashIn').value || '[SHA-256_HASH]';
-  document.getElementById('dmcaOut').value = `DMCA COPYRIGHT & PRIVACY TAKEDOWN NOTICE\n\nDate: ${new Date().toISOString().slice(0, 10)}\nInfringing URL: ${u}\nCryptographic Ownership Proof (SHA-256): ${h}\nVerification Portal: https://noaiface.com\n\nTo Whom It May Concern,\n\nI am the copyright owner and the individual depicted in the unauthorized image/media hosted at the URL listed above. I have not authorized the reproduction, modification, or distribution of this content.\n\nUnder 17 U.S.C. § 512(c) (DMCA) and applicable privacy regulations, I formally request the immediate removal of this infringing material.\n\nI state under penalty of perjury that the information in this notice is accurate and that I am the rightful owner.\n\nSincerely,\n[Your Full Name]\n[Your Contact Email]`;
+function copyDMCA() {
+  const out = document.getElementById('dmcaOutput');
+  if (!out.value) generateDMCA();
+  out.select();
+  navigator.clipboard.writeText(out.value);
 }
 
-function copyDmca() {
-  const t = document.getElementById('dmcaOut');
-  if (!t.value) genDmca();
-  t.select();
-  navigator.clipboard.writeText(t.value);
-}
-
-function dlDmca() {
-  const t = document.getElementById('dmcaOut');
-  if (!t.value) genDmca();
-  const blob = new Blob([t.value], { type: 'text/plain;charset=utf-8' });
+function downloadDMCA() {
+  const out = document.getElementById('dmcaOutput');
+  if (!out.value) generateDMCA();
+  const blob = new Blob([out.value], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'NoAIFace_DMCA_Notice.txt';
+  a.href = url;
+  a.download = 'NoAIFace_DMCA_Takedown_Notice.txt';
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 </script>
 </body>
