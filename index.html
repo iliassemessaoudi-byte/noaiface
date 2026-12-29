@@ -282,9 +282,9 @@ async function verifyMedia(file) {
 
       if (json && json.status === 'success' && json.type && typeof json.type.ai_generated === 'number') {
         const score = json.type.ai_generated;
-        const threshold = realCam ? 0.65 : 0.25;
+        const threshold = realCam ? 0.65 : 0.18;
         isAI = score >= threshold;
-        conf = isAI ? Math.max(78, Math.round(score * 100)) : Math.max(75, Math.round((1 - score) * 100));
+        conf = isAI ? Math.max(82, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
         conf = Math.min(99, conf);
         cloudOk = true;
       }
@@ -382,3 +382,4 @@ function generateDMCA() {
 </script>
 </body>
 </html>
+
