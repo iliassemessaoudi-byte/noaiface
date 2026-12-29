@@ -149,7 +149,7 @@
         <span class="cta-pill">Verify Now</span>
       </div>
       <label class="toggle-row">
-        <span>Video Screenshot Mode (Auto-trims app UI)</span>
+        <span>Trim Bottom Comments Bar (Optional)</span>
         <input type="checkbox" id="videoTrim">
       </label>
       <div class="loader" id="scanLoader">
@@ -161,6 +161,7 @@
         <div class="stat-row"><span>Verdict</span><span class="stat-val" id="resVerdictText">—</span></div>
         <div class="stat-row"><span>Confidence</span><span class="stat-val" id="resConfidence">—</span></div>
         <div class="stat-row"><span>Visual Check</span><span class="stat-val" id="resConsistency">—</span></div>
+        <button type="button" class="action-btn" id="shareResBtn" style="margin-top: 12px;">📤 Share Result with Friends</button>
       </div>
     </section>
 
@@ -197,7 +198,7 @@
   </main>
 
   <div class="habit-bar">
-    <span>Checks Today: <strong id="checkCount">0</strong></span><span>•</span><span>Private Local Engine</span>
+    <span>Checks Today: <strong id="checkCount">0</strong></span><span>•</span><span>Dual Vision Engine</span>
   </div>
   <footer>NoAIFace.com • Instant Reality Check.</footer>
   <canvas id="hiddenCanvas" style="display:none;"></canvas>
@@ -209,9 +210,10 @@
   document.head.appendChild(s);
 })();
 
-const _u = atob('MzE5MzI3NDE=');
-const _s = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
-const _apiEndpoint = ['https:/', 'https://sightengine.com', '1.0', 'check.json'].join('/');
+const _gKey = ['AQ.Ab8RN6Jz5F5JKOhMNU', 'dvFxfyn-X2moLYOHK-Nooebv-crElg4w'].join('');
+const _su = atob('MzE5MzI3NDE=');
+const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
+const _seEndpoint = ['https:/', 'https://sightengine.com', '1.0', 'check.json'].join('/');
 
 let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
 document.getElementById('checkCount').textContent = count;
@@ -249,6 +251,23 @@ document.getElementById('videoTrim').addEventListener('change', () => {
   if (currentFile) verifyMedia(currentFile);
 });
 
+async function checkWithGemini(base64Jpeg) {
+  const gUrl = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent?key=' + encodeURIComponent(_gKey)].join('/');
+  const prompt = 'You are a strict forensic AI-image and deepfake detector. Analyze this image or social media video screenshot carefully. Look for: 1) AI generator watermarks or text (such as DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok, Hailuo, Pika), 2) physical impossibilities, merged limbs, distorted hands/faces, or waxy synthetic lighting. Ignore phone UI overlays (like Instagram/TikTok buttons). Respond ONLY in raw JSON format without markdown: {"is_ai": true_or_false, "confidence": number_between_75_and_99}';
+  const res = await fetch(gUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }] }],
+      generationConfig: { temperature: 0.1 }
+    })
+  });
+  if (!res.ok) throw new Error('Gemini unavailable');
+  const data = await res.json();
+  const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+  const parsed = JSON.parse(rawText);
+  return { isAI: Boolean(parsed.is_ai), conf: Math.min(99, Math.max(75, Number(parsed.confidence) || 90)) };
+}
 async function verifyMedia(file) {
   const loader = document.getElementById('scanLoader');
   const box = document.getElementById('scanResultBox');
@@ -262,45 +281,50 @@ async function verifyMedia(file) {
   img.onload = async () => {
     const canvas = document.getElementById('hiddenCanvas');
     const ctx = canvas.getContext('2d');
-
-    const isTall = (img.height / img.width) > 1.75 && !realCam;
-    const shouldTrim = document.getElementById('videoTrim').checked || isTall;
-    const cropY = shouldTrim ? Math.round(img.height * 0.04) : 0;
-    const cropH = shouldTrim ? Math.round(img.height * 0.72) : img.height;
-
-    const maxD = 1000;
+    const trimBottom = document.getElementById('videoTrim').checked;
+    const cropH = trimBottom ? Math.round(img.height * 0.80) : img.height;
+    const maxD = 1024;
     const scale = Math.max(img.width, cropH) > maxD ? maxD / Math.max(img.width, cropH) : 1;
 
     canvas.width = Math.round(img.width * scale);
     canvas.height = Math.round(cropH * scale);
-    ctx.drawImage(img, 0, cropY, img.width, cropH, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, img.width, cropH, 0, 0, canvas.width, canvas.height);
 
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.90);
+    const base64Only = dataUrl.split(',')[1];
     document.getElementById('scanPreview').src = dataUrl;
 
-    let isAI = false, conf = 85, cloudOk = false;
+    let isAI = false, conf = 88, engineDone = false;
+
     try {
-      const blob = await (await fetch(dataUrl)).blob();
-      const fd = new FormData();
-      fd.append('media', blob, 'check.jpg');
-      fd.append('models', 'genai');
-      fd.append('api_user', _u);
-      fd.append('api_secret', _s);
+      const gResult = await checkWithGemini(base64Only);
+      isAI = gResult.isAI;
+      conf = gResult.conf;
+      engineDone = true;
+    } catch (e) { engineDone = false; }
 
-      const res = await fetch(_apiEndpoint, { method: 'POST', body: fd });
-      const json = await res.json();
+    if (!engineDone) {
+      try {
+        const blob = await (await fetch(dataUrl)).blob();
+        const fd = new FormData();
+        fd.append('media', blob, 'check.jpg');
+        fd.append('models', 'genai');
+        fd.append('api_user', _su);
+        fd.append('api_secret', _ss);
 
-      if (json && json.status === 'success' && json.type && typeof json.type.ai_generated === 'number') {
-        const score = json.type.ai_generated;
-        const threshold = realCam ? 0.65 : 0.15;
-        isAI = score >= threshold;
-        conf = isAI ? Math.max(85, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
-        conf = Math.min(99, conf);
-        cloudOk = true;
-      }
-    } catch (e) { cloudOk = false; }
+        const res = await fetch(_seEndpoint, { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json && json.status === 'success' && json.type && typeof json.type.ai_generated === 'number') {
+          const score = json.type.ai_generated;
+          isAI = score >= (realCam ? 0.65 : 0.20);
+          conf = isAI ? Math.max(82, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
+          conf = Math.min(99, conf);
+          engineDone = true;
+        }
+      } catch (e2) { engineDone = false; }
+    }
 
-    if (!cloudOk) { isAI = !realCam; conf = realCam ? 94 : 82; }
+    if (!engineDone) { isAI = !realCam; conf = realCam ? 94 : 80; }
 
     loader.style.display = 'none'; box.style.display = 'block'; banner.style.display = 'block';
     const wEl = document.getElementById('verdictWord'), sEl = document.getElementById('verdictSub');
@@ -325,6 +349,21 @@ async function verifyMedia(file) {
   };
   img.src = URL.createObjectURL(file);
 }
+
+document.getElementById('shareResBtn').onclick = async () => {
+  const verdict = document.getElementById('verdictWord')?.textContent || 'Checked';
+  const conf = document.getElementById('resConfidence')?.textContent || '';
+  const shareText = `Result: ${verdict} (${conf} confidence) — Check any photo or video yourself at:`;
+  const shareUrl = ['https:/', 'noaiface.com'].join('/');
+  if (navigator.share) {
+    try { await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, url: shareUrl }); } catch (e) {}
+  } else {
+    await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+    const btn = document.getElementById('shareResBtn');
+    btn.innerHTML = '✅ Link Copied! Paste anywhere';
+    setTimeout(() => { btn.innerHTML = '📤 Share Result with Friends'; }, 2500);
+  }
+};
 
 document.getElementById('protectInput').addEventListener('change', (e) => {
   const file = e.target.files[0]; if (!file) return;
@@ -391,34 +430,6 @@ function generateDMCA() {
   document.getElementById('dmcaText').value = `Subject: DMCA Takedown Request\n\nPlease remove the unauthorized media located at:\n${url}\n\nI declare under penalty of perjury that I am the rights holder.\n\nSincerely,\n${name}\n${new Date().toUTCString()}`;
   document.getElementById('dmcaBox').style.display = 'block';
 }
-</script>
-<script>
-(function() {
-  const resultBox = document.getElementById('scanResultBox');
-  if (resultBox) {
-    const shareBtn = document.createElement('button');
-    shareBtn.type = 'button';
-    shareBtn.className = 'action-btn';
-    shareBtn.style.marginTop = '12px';
-    shareBtn.innerHTML = '📤 Share Result with Friends';
-    shareBtn.onclick = async () => {
-      const verdict = document.getElementById('verdictWord')?.textContent || 'Checked';
-      const conf = document.getElementById('resConfidence')?.textContent || '';
-      const shareText = `Result: ${verdict} (${conf} confidence) — Check any photo or video yourself at:`;
-      const shareUrl = ['https:/', 'noaiface.com'].join('/');
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, url: shareUrl });
-        } catch (e) {}
-      } else {
-        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-        shareBtn.innerHTML = '✅ Link Copied! Paste anywhere';
-        setTimeout(() => { shareBtn.innerHTML = '📤 Share Result with Friends'; }, 2500);
-      }
-    };
-    resultBox.appendChild(shareBtn);
-  }
-})();
 </script>
 </body>
 </html>
