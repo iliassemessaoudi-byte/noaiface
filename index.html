@@ -169,7 +169,7 @@
   <canvas id="certCanvas" style="display:none;"></canvas>
 <script>
 const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3VzLzQuMC4yL3FyaW91cy5taW4uanM=');
-const _gemBase = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudD9rZXk9');
+const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
 const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
 const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
 
@@ -244,27 +244,37 @@ async function verifyMedia(file) {
     const base64Only = dataUrl.split(',')[1];
     document.getElementById('scanPreview').src = dataUrl;
 
-    let isAI = false, conf = 88, engineName = 'Local Fallback';
+    let isAI = false, conf = 88, engineName = 'Local Fallback', gErr = '';
 
-    try {
-      const prompt = 'Strict AI detector: inspect this image or social media video screenshot. Check for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok) or physical/visual anomalies. Ignore social media UI buttons. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 85}';
-      const gRes = await fetch(_gemBase + encodeURIComponent(_gKey), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Only } }] }],
-          generationConfig: { temperature: 0.1 }
-        })
-      });
-      if (gRes.ok) {
-        const gData = await gRes.json();
-        const rawTxt = gData.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
-        const parsed = JSON.parse(rawTxt);
-        isAI = Boolean(parsed.is_ai);
-        conf = Math.min(99, Math.max(75, Number(parsed.confidence) || 90));
-        engineName = 'Google Gemini Vision';
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    const prompt = 'Strict AI detector: inspect this image or social media video screenshot. Check for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok) or physical/visual anomalies. Ignore social media UI buttons. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 85}';
+
+    for (const m of models) {
+      try {
+        const gRes = await fetch(_gemHost + m + ':generateContent?key=' + encodeURIComponent(_gKey), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Only } }] }],
+            generationConfig: { temperature: 0.1 }
+          })
+        });
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const rawTxt = gData.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(rawTxt);
+          isAI = Boolean(parsed.is_ai);
+          conf = Math.min(99, Math.max(75, Number(parsed.confidence) || 90));
+          engineName = 'Google Gemini (' + m + ')';
+          break;
+        } else {
+          const errJson = await gRes.json().catch(() => ({}));
+          gErr = errJson?.error?.message || ('HTTP ' + gRes.status);
+        }
+      } catch (e) {
+        gErr = 'Blocked/Network';
       }
-    } catch (e) {}
+    }
 
     if (engineName === 'Local Fallback') {
       try {
@@ -282,7 +292,7 @@ async function verifyMedia(file) {
           isAI = score >= (realCam ? 0.65 : 0.20);
           conf = isAI ? Math.max(82, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
           conf = Math.min(99, conf);
-          engineName = 'Sightengine Cloud';
+          engineName = 'Sightengine (' + (gErr ? gErr.slice(0, 26) : 'Backup') + ')';
         }
       } catch (e2) {}
     }
