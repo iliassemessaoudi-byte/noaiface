@@ -430,6 +430,28 @@ function generateDMCA() {
   document.getElementById('dmcaText').value = `Subject: DMCA Takedown Request\n\nPlease remove the unauthorized media located at:\n${url}\n\nI declare under penalty of perjury that I am the rights holder.\n\nSincerely,\n${name}\n${new Date().toUTCString()}`;
   document.getElementById('dmcaBox').style.display = 'block';
 }
+</script> 
+<script>
+(function() {
+  const resCons = document.getElementById('resConsistency');
+  if (resCons && resCons.parentElement) {
+    const row = document.createElement('div');
+    row.className = 'stat-row';
+    row.innerHTML = '<span>Engine</span><span class="stat-val" id="resEngine">—</span>';
+    resCons.parentElement.insertAdjacentElement('afterend', row);
+  }
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    const u = String(url);
+    const res = await origFetch.apply(this, arguments);
+    const el = document.getElementById('resEngine');
+    if (el) {
+      if (u.includes('googleapis.com') && res.ok) el.textContent = 'Google Gemini Vision';
+      else if (u.includes('sightengine.com') && res.ok) el.textContent = 'Sightengine Cloud';
+    }
+    return res;
+  };
+})();
 </script>
 </body>
 </html>
