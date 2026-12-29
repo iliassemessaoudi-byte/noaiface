@@ -392,5 +392,63 @@ function generateDMCA() {
   document.getElementById('dmcaBox').style.display = 'block';
 }
 </script>
+<script>
+(function() {
+  // 1. Add Instant Paste Screenshot Button
+  const scanTab = document.getElementById('tab-scan');
+  const dropArea = scanTab ? scanTab.querySelector('.drop-area') : null;
+  if (dropArea) {
+    const pasteBtn = document.createElement('button');
+    pasteBtn.type = 'button';
+    pasteBtn.className = 'action-btn secondary';
+    pasteBtn.style.marginTop = '12px';
+    pasteBtn.innerHTML = '📋 Paste Screenshot from Clipboard';
+    pasteBtn.onclick = async () => {
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const imgType = item.types.find(t => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            const file = new File([blob], 'pasted-screenshot.png', { type: imgType });
+            if (typeof verifyMedia === 'function') verifyMedia(file);
+            return;
+          }
+        }
+        alert('No image found in clipboard. Take a screenshot or copy an image first.');
+      } catch (err) {
+        alert('Tap "Verify Now" above to select your screenshot from Gallery.');
+      }
+    };
+    dropArea.insertAdjacentElement('afterend', pasteBtn);
+  }
+
+  // 2. Add Native Share Result Button
+  const resultBox = document.getElementById('scanResultBox');
+  if (resultBox) {
+    const shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'action-btn';
+    shareBtn.style.marginTop = '12px';
+    shareBtn.innerHTML = '📤 Share Result with Friends';
+    shareBtn.onclick = async () => {
+      const verdict = document.getElementById('verdictWord')?.textContent || 'Checked';
+      const conf = document.getElementById('resConfidence')?.textContent || '';
+      const shareText = `Result: ${verdict} (${conf} confidence) — Check any photo or video yourself at:`;
+      const shareUrl = ['https:/', 'noaiface.com'].join('/');
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, url: shareUrl });
+        } catch (e) {}
+      } else {
+        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+        shareBtn.innerHTML = '✅ Link Copied! Paste anywhere';
+        setTimeout(() => { shareBtn.innerHTML = '📤 Share Result with Friends'; }, 2500);
+      }
+    };
+    resultBox.appendChild(shareBtn);
+  }
+})();
+</script>
 </body>
 </html>
