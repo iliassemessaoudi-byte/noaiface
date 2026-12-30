@@ -160,9 +160,10 @@
 <script>
 (function() {
   const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3VzLzQuMC4yL3FyaW91cy5taW4uanM=');
-  const _ydxApi = atob('aHR0cHM6Ly9mdW5jdGlvbnMueWFuZGV4Y2xvdWQubmV0L2Q0ZTVzNWV2Zm5nMmI3dTNmZHVs');
+  const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
   const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
   const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
+  const _gKey = atob('QUl6YVN5QS1RNTltdT') + atob('M0tsOW5nYjlaV0YyZnZpR3BaRk9GbFlWQkI=');
   const _su = atob('MzE5MzI3NDE=');
   const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
 
@@ -242,23 +243,31 @@
       document.getElementById('scanPreview').src = dataUrl;
 
       let isAI = false, conf = 88, reasons = '', engineColor = '#f59e0b';
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      const prompt = 'Strict forensic AI detector: inspect this image or video screenshot. Ignore phone UI overlays/captions and judge ONLY the visual scene inside. Look for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok), unnatural physics, distorted hands/faces, or synthetic skin/lighting. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 88, "reason": "2 short clear bullet points explaining why this image is AI or real"}';
 
-      try {
-        const yRes = await fetch(_ydxApi, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: base64Only })
-        });
-        if (yRes.ok) {
-          const parsed = await yRes.json();
-          if (typeof parsed.is_ai === 'boolean') {
-            isAI = parsed.is_ai;
+      for (let i = 0; i < models.length; i++) {
+        try {
+          const gRes = await fetch(_gemHost + models[i] + ':generateContent?key=' + encodeURIComponent(_gKey), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Only } }] }],
+              generationConfig: { temperature: 0.1 }
+            })
+          });
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            const rawTxt = gData.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(rawTxt);
+            isAI = Boolean(parsed.is_ai);
             conf = Math.min(99, Math.max(75, Number(parsed.confidence) || 90));
             reasons = parsed.reason || '';
             engineColor = '#10b981';
+            break;
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       if (engineColor === '#f59e0b') {
         try {
