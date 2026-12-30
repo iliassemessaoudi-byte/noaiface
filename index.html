@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NoAIFace — Instant AI & Deepfake Reality Check</title>
 <meta name="description" content="Verify whether any photo or video screenshot is real or AI-generated in seconds. 100% private verification.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M32 8 L52 17 V33 C52 45 43 53 32 57 C21 53 12 45 12 33 V17 Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='9' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='3.5' fill='%2310b981'/%3E%3Cline x1='16' y1='31' x2='48' y2='31' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
     --bg: #070b14; --surface: #0e1525; --border: rgba(148, 163, 184, 0.14);
@@ -75,15 +75,9 @@
 
   <header class="brand-header">
     <div class="logo-lockup">
-      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://w3.org">
-        <defs>
-          <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#10b981"/>
-          </linearGradient>
-        </defs>
-        <path d="M32 6 L54 16 V33 C54 46 44 55 32 59 C20 55 10 46 10 33 V16 Z" fill="rgba(14,21,37,0.9)" stroke="url(#shieldGrad)" stroke-width="3.5"/>
-        <circle cx="32" cy="31" r="10" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6 L54 16 V33 C54 46 44 55 32 59 C20 55 10 46 10 33 V16 Z" fill="#0e1525" stroke="#10b981" stroke-width="3.5"/>
+        <circle cx="32" cy="31" r="10" stroke="#38bdf8" stroke-width="2.5"/>
         <circle cx="32" cy="31" r="4" fill="#10b981"/>
         <line x1="15" y1="31" x2="49" y2="31" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
@@ -166,10 +160,9 @@
 <script>
 (function() {
   const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3VzLzQuMC4yL3FyaW91cy5taW4uanM=');
-  const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
+  const _ydxApi = atob('aHR0cHM6Ly9mdW5jdGlvbnMueWFuZGV4Y2xvdWQubmV0L2Q0ZTVzNWV2Zm5nMmI3dTNmZHVs');
   const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
   const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
-  const _gKey = atob('QUl6YVN5QS1RNTltdT') + atob('M0tsOW5nYjlaV0YyZnZpR3BaRk9GbFlWQkI=');
   const _su = atob('MzE5MzI3NDE=');
   const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
 
@@ -217,6 +210,7 @@
   document.getElementById('scanInput').onchange = function(e) {
     if (e.target.files && e.target.files[0]) verifyMedia(e.target.files[0]);
   };
+
   async function verifyMedia(file) {
     const loader = document.getElementById('scanLoader');
     const box = document.getElementById('scanResultBox');
@@ -248,31 +242,23 @@
       document.getElementById('scanPreview').src = dataUrl;
 
       let isAI = false, conf = 88, reasons = '', engineColor = '#f59e0b';
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-      const prompt = 'Strict forensic AI detector: inspect this image or video screenshot. Look for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok), unnatural physics, distorted hands/faces, or synthetic skin/lighting. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 85, "reason": "2 short clear bullet points explaining why this image is AI or real"}';
 
-      for (let i = 0; i < models.length; i++) {
-        try {
-          const gRes = await fetch(_gemHost + models[i] + ':generateContent?key=' + encodeURIComponent(_gKey), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Only } }] }],
-              generationConfig: { temperature: 0.1 }
-            })
-          });
-          if (gRes.ok) {
-            const gData = await gRes.json();
-            const rawTxt = gData.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
-            const parsed = JSON.parse(rawTxt);
-            isAI = Boolean(parsed.is_ai);
+      try {
+        const yRes = await fetch(_ydxApi, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64Only })
+        });
+        if (yRes.ok) {
+          const parsed = await yRes.json();
+          if (typeof parsed.is_ai === 'boolean') {
+            isAI = parsed.is_ai;
             conf = Math.min(99, Math.max(75, Number(parsed.confidence) || 90));
             reasons = parsed.reason || '';
             engineColor = '#10b981';
-            break;
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       if (engineColor === '#f59e0b') {
         try {
