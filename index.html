@@ -157,59 +157,6 @@
   <footer>NoAIFace.com • Instant Reality Check.</footer>
   <canvas id="hiddenCanvas" style="display:none;"></canvas>
   <canvas id="certCanvas" style="display:none;"></canvas>
-<script>
-(function() {
-   const _qrLib = ['https:', '', 'https://cloudflare.com', 'ajax', 'libs', 'qrious', '4.0.2', 'qrious.min.js'].join('/');
-  const _cfUrl = ['https:', '', 'noaiface-api.iliassemessaoudi.workers.dev'].join('/');
-  const _seApi = ['https:', '', 'https://sightengine.com', '1.0', 'check.json'].join('/');
-  const _siteUrl = 'https://noaiface.com';
-  const _su = '31932741';
-  const _ss = 'kyYBwpdyH5TReBS' + '8c7yYEfZ4uEDRfxpQ';
-
-  const s = document.createElement('script');
-  s.src = _qrLib;
-  document.head.appendChild(s);
-
-  const ftr = document.querySelector('footer');
-  let dotEl = null;
-  if (ftr) {
-    dotEl = document.createElement('span');
-    dotEl.style.cssText = 'display:none;width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:middle;';
-    ftr.appendChild(dotEl);
-  }
-
-  let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
-  document.getElementById('checkCount').textContent = count;
-
-  window.switchTab = function(id, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + id).classList.add('active');
-  };
-
-  function hasRealCameraExif(bytes) {
-    const len = Math.min(bytes.length, 262144);
-    const txt = new TextDecoder('latin1').decode(bytes.slice(0, len));
-    const exif = txt.includes('Exif\0\0');
-    const brand = /Apple|iPhone|Samsung|SM-[A-Z0-9]+|Xiaomi|Redmi|POCO|OPPO|vivo|realme|HUAWEI|Pixel|Canon|Nikon|Sony|FUJIFILM/i.test(txt);
-    const shot = /Screenshot|Screen Shot|Android|iOS|UIKit|Instagram|TikTok/i.test(txt) && !brand;
-    let tags = 0;
-    if (exif) {
-      for (let i = 0; i < len - 1; i++) {
-        const a = bytes[i], b = bytes[i + 1];
-        if ((a === 0x82 && b === 0x9A) || (a === 0x9A && b === 0x82)) tags++;
-        if ((a === 0x82 && b === 0x9D) || (a === 0x9D && b === 0x82)) tags++;
-        if ((a === 0x88 && b === 0x27) || (a === 0x27 && b === 0x88)) tags++;
-      }
-    }
-    return exif && (tags >= 2 || brand) && !shot;
-  }
-
-  let lastState = { isAI: false, conf: 90, reasons: '' };
-  document.getElementById('scanInput').onchange = function(e) {
-    if (e.target.files && e.target.files[0]) verifyMedia(e.target.files[0]);
-  };
   async function verifyMedia(file) {
     const loader = document.getElementById('scanLoader');
     const box = document.getElementById('scanResultBox');
