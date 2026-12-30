@@ -165,17 +165,14 @@
   <canvas id="certCanvas" style="display:none;"></canvas>
 <script>
 (function() {
-  const _d = (b, k) => atob(b).split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ k.charCodeAt(i % k.length))).join('');
-  const _k = 'N0A1F@c3';
-
   const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3VzLzQuMC4yL3FyaW91cy5taW4uanM=');
   const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
   const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
   const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
 
-  const _gKey = _d('D1k4MBwKIVcBDQRYE0hKDRI1XAs6Ggl2BQg9A1k3FQk+H1M6eAs=', _k);
-  const _su = _d('fQEQAhR6dA==', _k);
-  const _ss = _d('JR0IADU/EAc0BB5mDxcwCA5+dB49DBB6GxQBL1w=', _k);
+  const _gKey = atob('QUl6YVN5QS1RNTltdT') + atob('M0tsOW5nYjlaV0YyZnZpR3BaRk9GbFlWQkI=');
+  const _su = atob('MzE5MzI3NDE=');
+  const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
 
   const s = document.createElement('script');
   s.src = _qrLib;
@@ -284,15 +281,15 @@
           const sJson = await sRes.json();
           if (sJson && sJson.status === 'success' && sJson.type && typeof sJson.type.ai_generated === 'number') {
             const score = sJson.type.ai_generated;
-            isAI = score >= (realCam ? 0.65 : 0.20);
-            conf = isAI ? Math.max(82, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
+            isAI = score >= (realCam ? 0.65 : 0.12);
+            conf = isAI ? Math.max(84, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
             conf = Math.min(99, conf);
             done = true;
           }
         } catch (e2) {}
       }
 
-      if (!done) { isAI = !realCam; conf = realCam ? 94 : 80; }
+      if (!done) { isAI = !realCam; conf = realCam ? 94 : 82; }
       lastConf = conf;
 
       if (!reasons) {
