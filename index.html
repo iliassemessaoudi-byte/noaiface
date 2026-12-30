@@ -159,11 +159,10 @@
   <canvas id="certCanvas" style="display:none;"></canvas>
 <script>
 (function() {
-  const _qrLib = 'https://cloudflare.com' + '/ajax/libs/qrious/4.0.2/qrious.min.js';
-const _gemHost = 'https://googleapis.com' + '/v1beta/models/';
-const _seApi = 'https://sightengine.com' + '/1.0/check.json';
+  const _qrLib = 'https://cdnjs.' + 'https://cloudflare.com';
+  const _cfUrl = 'https://noaiface-api.' + 'iliassemessaoudi.workers.dev';
+  const _seApi = 'https://api.' + 'https://sightengine.com';
   const _siteUrl = 'https://noaiface.com';
-  const _gKey = 'AIzaSyBzH9lGOIofxTB' + '9gAc0hCEWszXHvh140_Y';
   const _su = '31932741';
   const _ss = 'kyYBwpdyH5TReBS' + '8c7yYEfZ4uEDRfxpQ';
 
@@ -241,37 +240,23 @@ const _seApi = 'https://sightengine.com' + '/1.0/check.json';
       document.getElementById('scanPreview').src = dataUrl;
 
       let isAI = false, conf = 88, reasons = '', engineColor = '#f59e0b';
-      const models = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'];
-      const prompt = 'You are an expert forensic AI media detector. Inspect this full image or social media video screenshot carefully. Ignore phone UI overlays/captions and judge ONLY the visual subject inside. Check for: 1) AI watermarks or logos (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok, Veo). 2) Synthetic skin texture, waxy smoothness, unnatural eye reflections, or distorted fingers/teeth. 3) Impossible physics, morphing background details, or hyper-cinematic AI lighting. Reply ONLY in valid JSON with no markdown: {"is_ai": true_or_false, "confidence": 90, "reason": "2 concise bullet points explaining the specific forensic evidence"}';
 
-      for (let i = 0; i < models.length; i++) {
-        try {
-          const payload = {
-            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Only } }] }],
-            generationConfig: { temperature: 0.1 }
-          };
-          if (models[i] === 'gemini-2.5-flash') {
-            payload.generationConfig.thinkingConfig = { thinkingBudget: 512 };
-          }
-          const gRes = await fetch(_gemHost + models[i] + ':generateContent?key=' + encodeURIComponent(_gKey), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (gRes.ok) {
-            const gData = await gRes.json();
-            const parts = gData?.candidates?.[0]?.content?.parts || [];
-            const txtPart = parts.find(p => p.text && p.text.includes('{')) || parts[parts.length - 1];
-            const rawTxt = (txtPart?.text || '').replace(/```json|```/g, '').trim();
-            const parsed = JSON.parse(rawTxt);
-            isAI = Boolean(parsed.is_ai);
+      try {
+        const cfRes = await fetch(_cfUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64Only })
+        });
+        if (cfRes.ok) {
+          const parsed = await cfRes.json();
+          if (typeof parsed.is_ai === 'boolean') {
+            isAI = parsed.is_ai;
             conf = Math.min(99, Math.max(76, Number(parsed.confidence) || 91));
             reasons = parsed.reason || '';
             engineColor = '#10b981';
-            break;
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       if (engineColor === '#f59e0b') {
         try {
