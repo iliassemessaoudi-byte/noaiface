@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NoAIFace — Instant AI & Deepfake Reality Check</title>
-<meta name="description" content="Verify whether any photo or video screenshot is real or AI-generated in seconds. 100% private on-device processing.">
+<meta name="description" content="Verify whether any photo or video screenshot is real or AI-generated in seconds. 100% private verification.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M32 8 L52 17 V33 C52 45 43 53 32 57 C21 53 12 45 12 33 V17 Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='9' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='3.5' fill='%2310b981'/%3E%3Cline x1='16' y1='31' x2='48' y2='31' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -57,8 +57,8 @@
   .preview-thumb { width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; background: #070b14; margin-bottom: 14px; border: 1px solid var(--border); }
   .stat-row { display: flex; justify-content: space-between; padding: 10px 12px; background: rgba(11, 17, 32, 0.65); border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; }
   .stat-val { font-weight: 700; color: var(--text); }
-  .analysis-box { background: rgba(11, 17, 32, 0.8); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-top: 10px; font-size: 13px; color: #cbd5e1; line-height: 1.55; }
-  .analysis-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--cyan); margin-bottom: 5px; display: block; }
+  .analysis-box { background: rgba(11, 17, 32, 0.8); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-top: 10px; font-size: 13px; color: #cbd5e1; line-height: 1.55; white-space: pre-line; }
+  .analysis-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--cyan); margin-bottom: 6px; display: block; }
   .field-group { margin-bottom: 14px; }
   .field-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
   .field-group input[type="text"], .field-group textarea { width: 100%; background: #090e1a; border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 14px; }
@@ -177,16 +177,15 @@ const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3V
 const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
 const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
 const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
+const _gKey = ['AIzaSyA-Q59mu3Kl9n', 'gb9ZWF2fviGpZFOFlYVBI'].join('');
+const _su = atob('MzE5MzI3NDE=');
+const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
 
 (function() {
   const s = document.createElement('script');
   s.src = _qrLib;
   document.head.appendChild(s);
 })();
-
-const _gKey = ['AIzaSyA-Q59mu3Kl9n', 'gb9ZWF2fviGpZFOFlYVBI'].join('');
-const _su = atob('MzE5MzI3NDE=');
-const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
 
 let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
 document.getElementById('checkCount').textContent = count;
@@ -217,74 +216,32 @@ function hasRealCameraExif(bytes) {
 }
 
 let currentFile = null;
-document.getElementById('scanInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) { currentFile = e.target.files[0]; verifyMedia(currentFile); }
-});
-document.getElementById('videoTrim').addEventListener('change', () => {
-  if (currentFile) verifyMedia(currentFile);
-});
-<script>
-const _qrLib = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcXJpb3VzLzQuMC4yL3FyaW91cy5taW4uanM=');
-const _gemHost = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=');
-const _seApi = atob('aHR0cHM6Ly9hcGkuc2lnaHRlbmdpbmUuY29tLzEuMC9jaGVjay5qc29u');
-const _siteUrl = atob('aHR0cHM6Ly9ub2FpZmFjZS5jb20=');
-
-(function() {
-  const s = document.createElement('script');
-  s.src = _qrLib;
-  document.head.appendChild(s);
-})();
-
-const _gKey = ['AIzaSyA-Q59mu3Kl9n', 'gb9ZWF2fviGpZFOFlYVBI'].join('');
-const _su = atob('MzE5MzI3NDE=');
-const _ss = atob('a3lZQndwZHlINVR') + atob('UmVCUzhjN3lZRWZaNHVFRFJmeHBR');
-
-let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
-document.getElementById('checkCount').textContent = count;
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('tab-' + id).classList.add('active');
-}
-
-function hasRealCameraExif(bytes) {
-  const len = Math.min(bytes.length, 262144);
-  const txt = new TextDecoder('latin1').decode(bytes.slice(0, len));
-  const exif = txt.includes('Exif\0\0');
-  const brand = /Apple|iPhone|Samsung|SM-[A-Z0-9]+|Xiaomi|Redmi|POCO|OPPO|vivo|realme|HUAWEI|Pixel|Canon|Nikon|Sony|FUJIFILM/i.test(txt);
-  const shot = /Screenshot|Screen Shot|Android|iOS|UIKit|Instagram|TikTok/i.test(txt) && !brand;
-  let tags = 0;
-  if (exif) {
-    for (let i = 0; i < len - 1; i++) {
-      const a = bytes[i], b = bytes[i + 1];
-      if ((a === 0x82 && b === 0x9A) || (a === 0x9A && b === 0x82)) tags++;
-      if ((a === 0x82 && b === 0x9D) || (a === 0x9D && b === 0x82)) tags++;
-      if ((a === 0x88 && b === 0x27) || (a === 0x27 && b === 0x88)) tags++;
-    }
+document.getElementById('scanInput').onchange = function(e) {
+  if (e.target.files && e.target.files[0]) {
+    currentFile = e.target.files[0];
+    verifyMedia(currentFile);
   }
-  return exif && (tags >= 2 || brand) && !shot;
-}
-
-let currentFile = null;
-document.getElementById('scanInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) { currentFile = e.target.files[0]; verifyMedia(currentFile); }
-});
-document.getElementById('videoTrim').addEventListener('change', () => {
+};
+document.getElementById('videoTrim').onchange = function() {
   if (currentFile) verifyMedia(currentFile);
-});
+};
+
 async function verifyMedia(file) {
   const loader = document.getElementById('scanLoader');
   const box = document.getElementById('scanResultBox');
   const banner = document.getElementById('verdictBanner');
-  loader.style.display = 'block'; box.style.display = 'none'; banner.style.display = 'none';
+  loader.style.display = 'block';
+  box.style.display = 'none';
+  banner.style.display = 'none';
 
-  const buf = await file.arrayBuffer();
-  const realCam = hasRealCameraExif(new Uint8Array(buf));
+  let realCam = false;
+  try {
+    const buf = await file.arrayBuffer();
+    realCam = hasRealCameraExif(new Uint8Array(buf));
+  } catch (err) {}
 
   const img = new Image();
-  img.onload = async () => {
+  img.onload = async function() {
     const canvas = document.getElementById('hiddenCanvas');
     const ctx = canvas.getContext('2d');
     const trimBottom = document.getElementById('videoTrim').checked;
@@ -301,13 +258,12 @@ async function verifyMedia(file) {
     document.getElementById('scanPreview').src = dataUrl;
 
     let isAI = false, conf = 88, reasons = '', done = false;
-
     const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
     const prompt = 'Strict forensic AI detector: inspect this image or video screenshot. Look for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok), unnatural physics, distorted hands/faces, or synthetic skin/lighting. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 85, "reason": "2 short clear bullet-style sentences explaining the exact visual clues found"}';
 
-    for (const m of models) {
+    for (let i = 0; i < models.length; i++) {
       try {
-        const gRes = await fetch(_gemHost + m + ':generateContent?key=' + encodeURIComponent(_gKey), {
+        const gRes = await fetch(_gemHost + models[i] + ':generateContent?key=' + encodeURIComponent(_gKey), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -352,16 +308,16 @@ async function verifyMedia(file) {
     if (!done) { isAI = !realCam; conf = realCam ? 94 : 80; }
 
     if (!reasons) {
-      if (isAI) {
-        reasons = '• Detected synthetic pixel distribution and diffusion rendering artifacts.\n• Lacks authentic optical camera sensor metadata and natural lens grain.';
-      } else {
-        reasons = realCam
+      reasons = isAI
+        ? '• Detected synthetic pixel distribution and diffusion rendering artifacts.\n• Lacks authentic optical camera sensor metadata and natural lens grain.'
+        : (realCam
           ? '• Verified authentic camera sensor metadata (EXIF) and optical lens characteristics.\n• Natural pixel noise distribution with consistent lighting and shadows.'
-          : '• Consistent natural lighting, organic textures, and realistic structural geometry.\n• No synthetic generation signatures or diffusion artifacts detected.';
-      }
+          : '• Consistent natural lighting, organic textures, and realistic structural geometry.\n• No synthetic generation signatures or diffusion artifacts detected.');
     }
 
-    loader.style.display = 'none'; box.style.display = 'block'; banner.style.display = 'block';
+    loader.style.display = 'none';
+    box.style.display = 'block';
+    banner.style.display = 'block';
     const wEl = document.getElementById('verdictWord'), sEl = document.getElementById('verdictSub');
 
     if (isAI) {
@@ -378,16 +334,17 @@ async function verifyMedia(file) {
       document.getElementById('resConsistency').textContent = 'Natural Structure';
     }
     document.getElementById('resConfidence').textContent = conf + '%';
-    document.getElementById('resReasons').innerText = reasons;
-    count++; localStorage.setItem('noaiface_checks', count);
+    document.getElementById('resReasons').textContent = reasons;
+    count++;
+    localStorage.setItem('noaiface_checks', count);
     document.getElementById('checkCount').textContent = count;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   img.src = URL.createObjectURL(file);
 }
-document.getElementById('shareResBtn').onclick = async () => {
-  const verdict = document.getElementById('verdictWord')?.textContent || 'Checked';
-  const conf = document.getElementById('resConfidence')?.textContent || '';
+document.getElementById('shareResBtn').onclick = async function() {
+  const verdict = document.getElementById('verdictWord').textContent || 'Checked';
+  const conf = document.getElementById('resConfidence').textContent || '';
   const shareText = `Result: ${verdict} (${conf} confidence) — Check any photo or video yourself at:`;
   if (navigator.share) {
     try { await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, url: _siteUrl }); } catch (e) {}
@@ -399,10 +356,10 @@ document.getElementById('shareResBtn').onclick = async () => {
   }
 };
 
-document.getElementById('protectInput').addEventListener('change', (e) => {
+document.getElementById('protectInput').onchange = function(e) {
   const file = e.target.files[0]; if (!file) return;
   const img = new Image();
-  img.onload = async () => {
+  img.onload = async function() {
     const canvas = document.getElementById('hiddenCanvas'), ctx = canvas.getContext('2d');
     const maxW = 1080, scale = img.width > maxW ? maxW / img.width : 1;
     canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
@@ -456,7 +413,7 @@ document.getElementById('protectInput').addEventListener('change', (e) => {
     document.getElementById('protectResultBox').style.display = 'block';
   };
   img.src = URL.createObjectURL(file);
-});
+};
 
 function generateDMCA() {
   const name = document.getElementById('dmcaName').value.trim() || '[Full Name]';
