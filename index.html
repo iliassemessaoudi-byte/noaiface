@@ -178,6 +178,14 @@
   s.src = _qrLib;
   document.head.appendChild(s);
 
+  const ftr = document.querySelector('footer');
+  let dotEl = null;
+  if (ftr) {
+    dotEl = document.createElement('span');
+    dotEl.style.cssText = 'display:none;width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:middle;';
+    ftr.appendChild(dotEl);
+  }
+
   let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
   document.getElementById('checkCount').textContent = count;
 
@@ -206,11 +214,10 @@
     return exif && (tags >= 2 || brand) && !shot;
   }
 
-  let lastConf = 90;
+  let lastState = { isAI: false, conf: 90, reasons: '' };
   document.getElementById('scanInput').onchange = function(e) {
     if (e.target.files && e.target.files[0]) verifyMedia(e.target.files[0]);
   };
-
   async function verifyMedia(file) {
     const loader = document.getElementById('scanLoader');
     const box = document.getElementById('scanResultBox');
@@ -241,7 +248,7 @@
       const base64Only = dataUrl.split(',')[1];
       document.getElementById('scanPreview').src = dataUrl;
 
-      let isAI = false, conf = 88, reasons = '', done = false;
+      let isAI = false, conf = 88, reasons = '', engineColor = '#f59e0b';
       const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
       const prompt = 'Strict forensic AI detector: inspect this image or video screenshot. Look for AI watermarks (DreamFace, Seedance, Sora, Kling, Midjourney, Runway, Grok), unnatural physics, distorted hands/faces, or synthetic skin/lighting. Reply ONLY in JSON: {"is_ai": true_or_false, "confidence": 85, "reason": "2 short clear bullet points explaining why this image is AI or real"}';
 
@@ -262,13 +269,13 @@
             isAI = Boolean(parsed.is_ai);
             conf = Math.min(99, Math.max(75, Number(parsed.confidence) || 90));
             reasons = parsed.reason || '';
-            done = true;
+            engineColor = '#10b981';
             break;
           }
         } catch (e) {}
       }
 
-      if (!done) {
+      if (engineColor === '#f59e0b') {
         try {
           const blob = await (await fetch(dataUrl)).blob();
           const fd = new FormData();
@@ -284,13 +291,12 @@
             isAI = score >= (realCam ? 0.65 : 0.12);
             conf = isAI ? Math.max(84, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
             conf = Math.min(99, conf);
-            done = true;
+            engineColor = '#38bdf8';
           }
         } catch (e2) {}
       }
 
-      if (!done) { isAI = !realCam; conf = realCam ? 94 : 82; }
-      lastConf = conf;
+      if (engineColor === '#f59e0b') { isAI = !realCam; conf = realCam ? 94 : 82; }
 
       if (!reasons) {
         reasons = isAI
@@ -299,6 +305,9 @@
             ? '• Verified authentic camera sensor metadata (EXIF) and natural optical lens grain.\n• Consistent lighting, realistic shadows, and natural surface textures.'
             : '• Natural lighting gradients, organic skin/surface details, and consistent geometry.\n• No synthetic generation signatures or AI rendering artifacts detected.');
       }
+
+      lastState = { isAI, conf, reasons };
+      if (dotEl) { dotEl.style.display = 'inline-block'; dotEl.style.background = engineColor; }
 
       loader.style.display = 'none';
       box.style.display = 'block';
@@ -322,17 +331,69 @@
     };
     img.src = URL.createObjectURL(file);
   }
+  function buildShareCardBlob() {
+    return new Promise((resolve) => {
+      const srcCan = document.getElementById('hiddenCanvas');
+      const card = document.createElement('canvas');
+      card.width = 720; card.height = 860;
+      const ctx = card.getContext('2d');
+
+      ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, 720, 860);
+      ctx.strokeStyle = lastState.isAI ? '#f43f5e' : '#10b981';
+      ctx.lineWidth = 6; ctx.strokeRect(16, 16, 688, 828);
+
+      ctx.fillStyle = lastState.isAI ? 'rgba(225,29,72,0.22)' : 'rgba(16,185,129,0.20)';
+      ctx.fillRect(36, 36, 648, 120);
+      ctx.fillStyle = lastState.isAI ? '#fb7185' : '#34d399';
+      ctx.font = '900 54px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(lastState.isAI ? 'YES AI' : 'NO AI', 360, 102);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`Confidence: ${lastState.conf}%`, 360, 138);
+
+      const boxW = 648, boxH = 440;
+      const ratio = Math.min(boxW / srcCan.width, boxH / srcCan.height);
+      const dw = Math.round(srcCan.width * ratio), dh = Math.round(srcCan.height * ratio);
+      const dx = Math.round((720 - dw) / 2), dy = 180 + Math.round((boxH - dh) / 2);
+      ctx.drawImage(srcCan, dx, dy, dw, dh);
+
+      ctx.textAlign = 'left'; ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('FORENSIC ANALYSIS:', 40, 655);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '18px sans-serif';
+      const lines = lastState.reasons.replace(/\n/g, ' ').match(/.{1,62}(\s|$)/g) || [];
+      lines.slice(0, 3).forEach((ln, idx) => ctx.fillText(ln.trim(), 40, 688 + idx * 28));
+
+      ctx.fillStyle = '#0e1525'; ctx.fillRect(36, 775, 648, 52);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Checked on NoAIFace.com — Verify Any Photo or Video', 360, 808);
+
+      card.toBlob((blob) => resolve(blob), 'image/png');
+    });
+  }
+
   document.getElementById('shareResBtn').onclick = async function() {
-    const verdict = document.getElementById('verdictWord').textContent || 'Checked';
-    const shareText = `Result: ${verdict} (${lastConf}% confidence) — Check any photo or video yourself at:`;
-    if (navigator.share) {
-      try { await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, url: _siteUrl }); } catch (e) {}
-    } else {
-      await navigator.clipboard.writeText(`${shareText} ${_siteUrl}`);
-      const btn = document.getElementById('shareResBtn');
-      btn.innerHTML = '✅ Link Copied! Paste anywhere';
-      setTimeout(() => { btn.innerHTML = '📤 Share Result with Friends'; }, 2500);
-    }
+    const btn = document.getElementById('shareResBtn');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '⏳ Preparing Result Card...';
+    const verdict = lastState.isAI ? 'YES AI' : 'NO AI';
+    const shareText = `Result: ${verdict} (${lastState.conf}% confidence) — Check any photo or video yourself at ${_siteUrl}`;
+
+    try {
+      const cardBlob = await buildShareCardBlob();
+      const cardFile = new File([cardBlob], 'NoAIFace-Result.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [cardFile] })) {
+        await navigator.share({ title: 'NoAIFace Reality Check', text: shareText, files: [cardFile] });
+        btn.innerHTML = orig;
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(cardBlob);
+      a.download = 'NoAIFace-Result.png';
+      a.click();
+    } catch (e) {}
+
+    if (navigator.clipboard) await navigator.clipboard.writeText(shareText);
+    btn.innerHTML = '✅ Image Downloaded & Link Copied!';
+    setTimeout(() => { btn.innerHTML = orig; }, 2800);
   };
 
   document.getElementById('protectInput').onchange = function(e) {
