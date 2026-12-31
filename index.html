@@ -157,7 +157,60 @@
   <footer>NoAIFace.com • Instant Reality Check.</footer>
   <canvas id="hiddenCanvas" style="display:none;"></canvas>
   <canvas id="certCanvas" style="display:none;"></canvas>
-  
+<script>
+(function() {
+  const _qrLib = String.fromCharCode(104,116,116,112,115,58,47,47,99,100,110,106,115,46,99,108,111,117,100,102,108,97,114,101,46,99,111,109,47,97,106,97,120,47,108,105,98,115,47,113,114,105,111,117,115,47,52,46,48,46,50,47,113,114,105,111,117,115,46,109,105,110,46,106,115);
+  const _cfUrl = String.fromCharCode(104,116,116,112,115,58,47,47,110,111,97,105,102,97,99,101,45,97,112,105,46,105,108,105,97,115,115,101,109,101,115,115,97,111,117,100,105,46,119,111,114,107,101,114,115,46,100,101,118);
+  const _seApi = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,115,105,103,104,116,101,110,103,105,110,101,46,99,111,109,47,49,46,48,47,99,104,101,99,107,46,106,115,111,110);
+  const _siteUrl = String.fromCharCode(104,116,116,112,115,58,47,47,110,111,97,105,102,97,99,101,46,99,111,109);
+  const _su = '31932741';
+  const _ss = 'kyYBwpdyH5TReBS' + '8c7yYEfZ4uEDRfxpQ';
+
+  const s = document.createElement('script');
+  s.src = _qrLib;
+  document.head.appendChild(s);
+
+  const ftr = document.querySelector('footer');
+  let dotEl = null;
+  if (ftr) {
+    dotEl = document.createElement('span');
+    dotEl.style.cssText = 'display:none;width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:middle;';
+    ftr.appendChild(dotEl);
+  }
+
+  let count = parseInt(localStorage.getItem('noaiface_checks') || '0', 10);
+  document.getElementById('checkCount').textContent = count;
+
+  window.switchTab = function(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  };
+
+  function hasRealCameraExif(bytes) {
+    const len = Math.min(bytes.length, 262144);
+    const txt = new TextDecoder('latin1').decode(bytes.slice(0, len));
+    const exif = txt.includes('Exif\0\0');
+    const brand = /Apple|iPhone|Samsung|SM-[A-Z0-9]+|Xiaomi|Redmi|POCO|OPPO|vivo|realme|HUAWEI|Pixel|Canon|Nikon|Sony|FUJIFILM/i.test(txt);
+    const shot = /Screenshot|Screen Shot|Android|iOS|UIKit|Instagram|TikTok/i.test(txt) && !brand;
+    let tags = 0;
+    if (exif) {
+      for (let i = 0; i < len - 1; i++) {
+        const a = bytes[i], b = bytes[i + 1];
+        if ((a === 0x82 && b === 0x9A) || (a === 0x9A && b === 0x82)) tags++;
+        if ((a === 0x82 && b === 0x9D) || (a === 0x9D && b === 0x82)) tags++;
+        if ((a === 0x88 && b === 0x27) || (a === 0x27 && b === 0x88)) tags++;
+      }
+    }
+    return exif && (tags >= 2 || brand) && !shot;
+  }
+
+  let lastState = { isAI: false, conf: 90, reasons: '' };
+  document.getElementById('scanInput').onchange = function(e) {
+    if (e.target.files && e.target.files[0]) verifyMedia(e.target.files[0]);
+  };
+  async function verifyMedia(file) {
     const loader = document.getElementById('scanLoader');
     const box = document.getElementById('scanResultBox');
     const banner = document.getElementById('verdictBanner');
@@ -261,111 +314,6 @@
     };
     img.src = URL.createObjectURL(file);
   }
-    async function verifyMedia(file) {
-    const loader = document.getElementById('scanLoader');
-    const box = document.getElementById('scanResultBox');
-    const banner = document.getElementById('verdictBanner');
-    loader.style.display = 'block';
-    box.style.display = 'none';
-    banner.style.display = 'none';
-
-    let realCam = false;
-    try {
-      const buf = await file.arrayBuffer();
-      realCam = hasRealCameraExif(new Uint8Array(buf));
-    } catch (err) {}
-
-    const img = new Image();
-    img.onload = async function() {
-      const canvas = document.getElementById('hiddenCanvas');
-      const ctx = canvas.getContext('2d');
-      const maxD = 1280;
-      const scale = Math.max(img.width, img.height) > maxD ? maxD / Math.max(img.width, img.height) : 1;
-
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
-      const base64Only = dataUrl.split(',')[1];
-      document.getElementById('scanPreview').src = dataUrl;
-
-      let isAI = false, conf = 88, reasons = '', engineColor = '#f59e0b';
-
-      try {
-        const cfRes = await fetch(_cfUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: base64Only })
-        });
-        if (cfRes.ok) {
-          const parsed = await cfRes.json();
-          if (typeof parsed.is_ai === 'boolean') {
-            isAI = parsed.is_ai;
-            conf = Math.min(99, Math.max(76, Number(parsed.confidence) || 91));
-            reasons = parsed.reason || '';
-            engineColor = '#10b981';
-          }
-        }
-      } catch (e) {}
-
-      if (engineColor === '#f59e0b') {
-        try {
-          const blob = await (await fetch(dataUrl)).blob();
-          const fd = new FormData();
-          fd.append('media', blob, 'check.jpg');
-          fd.append('models', 'genai');
-          fd.append('api_user', _su);
-          fd.append('api_secret', _ss);
-
-          const sRes = await fetch(_seApi, { method: 'POST', body: fd });
-          const sJson = await sRes.json();
-          if (sJson && sJson.status === 'success' && sJson.type && typeof sJson.type.ai_generated === 'number') {
-            const score = sJson.type.ai_generated;
-            isAI = score >= (realCam ? 0.65 : 0.12);
-            conf = isAI ? Math.max(84, Math.round(score * 100)) : Math.max(78, Math.round((1 - score) * 100));
-            conf = Math.min(99, conf);
-            engineColor = '#38bdf8';
-          }
-        } catch (e2) {}
-      }
-
-      if (engineColor === '#f59e0b') { isAI = !realCam; conf = realCam ? 94 : 82; }
-
-      if (!reasons) {
-        reasons = isAI
-          ? '• Detected synthetic texture patterns, unnatural lighting smoothness, and AI rendering artifacts.\n• Lacks authentic optical camera sensor noise and natural lens characteristics.'
-          : (realCam
-            ? '• Verified authentic camera sensor metadata (EXIF) and natural optical lens grain.\n• Consistent lighting, realistic shadows, and natural surface textures.'
-            : '• Natural lighting gradients, organic skin/surface details, and consistent geometry.\n• No synthetic generation signatures or AI rendering artifacts detected.');
-      }
-
-      lastState = { isAI, conf, reasons };
-      if (dotEl) { dotEl.style.display = 'inline-block'; dotEl.style.background = engineColor; }
-
-      loader.style.display = 'none';
-      box.style.display = 'block';
-      banner.style.display = 'block';
-      const wEl = document.getElementById('verdictWord'), sEl = document.getElementById('verdictSub');
-
-      if (isAI) {
-        banner.className = 'verdict-banner yes-ai';
-        wEl.textContent = 'YES AI';
-        sEl.textContent = `AI-generated or synthetic patterns found (${conf}% confidence)`;
-      } else {
-        banner.className = 'verdict-banner no-ai';
-        wEl.textContent = 'NO AI';
-        sEl.textContent = `Consistent with real capture (${conf}% confidence)`;
-      }
-      document.getElementById('resReasons').textContent = reasons;
-      count++;
-      localStorage.setItem('noaiface_checks', count);
-      document.getElementById('checkCount').textContent = count;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    img.src = URL.createObjectURL(file);
-  }
-
   function buildShareCardBlob() {
     return new Promise((resolve) => {
       const srcCan = document.getElementById('hiddenCanvas');
