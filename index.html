@@ -461,7 +461,7 @@
   };
 })();
 </script>
-  <style>
+<style>
   img[src^="data:image"] {
     width: 100% !important;
     max-width: 100% !important;
@@ -512,6 +512,38 @@
 
 <script>
 (function() {
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    if (typeof url === 'string' && url.includes('https://noaiface.com') && opts && opts.body) {
+      try {
+        const payload = JSON.parse(opts.body);
+        if (payload.image) {
+          const cropped = await new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              const ratio = img.height / img.width;
+              const isPhoneScreenshot = ratio > 1.65;
+              const topCut = isPhoneScreenshot ? Math.round(img.height * 0.14) : 0;
+              const botCut = isPhoneScreenshot ? Math.round(img.height * 0.18) : 0;
+              const cropH = img.height - topCut - botCut;
+              const scale = Math.min(1, 768 / Math.max(img.width, cropH));
+              const c = document.createElement('canvas');
+              c.width = Math.round(img.width * scale);
+              c.height = Math.round(cropH * scale);
+              c.getContext('2d').drawImage(img, 0, topCut, img.width, cropH, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.88).split(',')[1]);
+            };
+            img.onerror = () => resolve(payload.image);
+            img.src = 'data:image/jpeg;base64,' + payload.image;
+          });
+          payload.image = cropped;
+          opts.body = JSON.stringify(payload);
+        }
+      } catch (e) {}
+    }
+    return origFetch.apply(this, arguments);
+  };
+
   setInterval(() => {
     const imgs = Array.from(document.querySelectorAll('img')).filter(img => img.src && img.src.startsWith('data:image') && img.offsetHeight > 60);
     if (!imgs.length) return;
