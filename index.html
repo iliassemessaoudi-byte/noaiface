@@ -465,47 +465,63 @@
   img[src^="data:image"] {
     width: 100% !important;
     max-width: 100% !important;
-    height: auto !important;
-    max-height: 75vh !important;
-    object-fit: contain !important;
-    border-radius: 14px !important;
+    height: 320px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 12px !important;
     display: block !important;
     margin: 0 auto !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
   }
   .nf-stamp {
     position: absolute;
     transform: translate(-50%, -50%) rotate(-12deg);
-    padding: 10px 24px;
-    border-radius: 12px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    font-size: clamp(20px, 5vw, 32px);
+    padding: 10px 26px;
+    border-radius: 6px;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(22px, 5.5vw, 34px);
     font-weight: 900;
     letter-spacing: 3px;
     text-transform: uppercase;
     pointer-events: none;
     z-index: 50;
     white-space: nowrap;
+    background: rgba(10, 15, 28, 0.72);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
-    animation: stampDrop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: stampDrop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .nf-stamp-ai {
-    color: #ff4d4f;
-    border: 4px solid rgba(255, 77, 79, 0.9);
-    background: rgba(15, 23, 42, 0.32);
-    box-shadow: 0 0 24px rgba(255, 77, 79, 0.35), inset 0 0 12px rgba(255, 77, 79, 0.2);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    color: #ff3b30;
+    border: 4px solid #ff3b30;
+    outline: 2px solid rgba(255, 59, 48, 0.5);
+    outline-offset: 3px;
+    box-shadow: 0 6px 24px rgba(255, 59, 48, 0.45);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
   }
   .nf-stamp-real {
     color: #10b981;
-    border: 4px solid rgba(16, 185, 129, 0.9);
-    background: rgba(15, 23, 42, 0.32);
-    box-shadow: 0 0 24px rgba(16, 185, 129, 0.35), inset 0 0 12px rgba(16, 185, 129, 0.2);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    border: 4px solid #10b981;
+    outline: 2px solid rgba(16, 185, 129, 0.5);
+    outline-offset: 3px;
+    box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  }
+  #nfResetBtn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
   }
   @keyframes stampDrop {
-    0% { transform: translate(-50%, -50%) rotate(-12deg) scale(2); opacity: 0; }
+    0% { transform: translate(-50%, -50%) rotate(-12deg) scale(2.1); opacity: 0; }
     100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); opacity: 1; }
   }
 </style>
@@ -523,7 +539,7 @@
       img.onload = function() {
         const ratio = img.height / img.width;
         const isPhoneScreenshot = ratio > 1.65;
-        const topCut = isPhoneScreenshot ? Math.round(img.height * 0.14) : 0;
+        const topCut = isPhoneScreenshot ? Math.round(img.height * 0.16) : 0;
         const botCut = isPhoneScreenshot ? Math.round(img.height * 0.18) : 0;
         const cropH = img.height - topCut - botCut;
         const scale = Math.min(1, 720 / Math.max(img.width, cropH));
@@ -565,10 +581,22 @@
       return /^(NO AI|YES AI)$/i.test(t) && el.offsetHeight > 0;
     });
 
+    const dropZone = Array.from(document.querySelectorAll('div, label')).find(el =>
+      el.textContent && el.textContent.includes('Select Photo or Video Screenshot') && !el.contains(targetImg)
+    );
+
     let stamp = parent.querySelector('.nf-stamp');
+    let resetBtn = document.getElementById('nfResetBtn');
+
     if (!banner) {
       if (stamp) stamp.remove();
+      if (resetBtn) resetBtn.remove();
+      if (dropZone) dropZone.style.display = '';
       return;
+    }
+
+    if (dropZone && dropZone.style.display !== 'none') {
+      dropZone.style.display = 'none';
     }
 
     const verdict = banner.textContent.trim().toUpperCase();
@@ -585,6 +613,17 @@
     stamp.style.left = (targetImg.offsetLeft + targetImg.offsetWidth / 2) + 'px';
     stamp.className = 'nf-stamp ' + (isAI ? 'nf-stamp-ai' : 'nf-stamp-real');
     stamp.textContent = (isAI ? 'YES AI' : 'NO AI') + conf;
+
+    if (!resetBtn) {
+      resetBtn = document.createElement('button');
+      resetBtn.id = 'nfResetBtn';
+      resetBtn.textContent = '↻ Check Another Photo';
+      resetBtn.onclick = () => {
+        const fileInput = document.querySelector('input[type="file"]');
+        if (fileInput) fileInput.click();
+      };
+      parent.insertAdjacentElement('afterend', resetBtn);
+    }
   }, 250);
 })();
 </script>
